@@ -45,6 +45,64 @@ Setelah container menyala, buka **`http://localhost:8080/login`** di browser And
 - Default port: `8080` (dapat diatur lewat environment variable `PORT` atau `WEB_PORT`).
 - Endpoint healthcheck: `GET /healthz`.
 
+## Minta Bantuan AI untuk Setup (ChatGPT / Gemini / Claude)
+
+Kalau Anda masih bingung dengan istilah teknis atau baru pertama kali setup, Anda bisa minta bantuan AI untuk memandu langkah demi langkah.
+
+**Cara paling efektif agar jawaban AI akurat (tidak mengarang perintah):**
+1. **Unduh dulu buku manual:** [`docs/User_Manual_PR_Automation.pdf`](./docs/User_Manual_PR_Automation.pdf).
+2. **Upload / lampirkan file PDF tersebut ke chat AI** (ChatGPT, Gemini, Claude, dll.), lalu salin salah satu contoh prompt di bawah sesuai tempat Anda ingin memasang bot.
+3. **Jangan bagikan data rahasia** (password, API Key Kernel.sh, atau token Upstash asli) ke dalam chat AI — isi bagian tersebut langsung oleh Anda sendiri.
+
+### 1. Contoh Prompt — Pasang Gratis di Render.com (24 Jam)
+
+```text
+Tolong pandu saya pasang project pr-automation ini di Render.com (gratis) sampai bot jalan 24 jam, berdasarkan file User_Manual_PR_Automation.pdf yang saya lampirkan.
+Saya awam IT, jadi jelaskan langkah demi langkah dengan bahasa sederhana:
+1. Cara bikin akun & API Key Kernel.sh dan daftar pr.social lewat link referral di manual.
+2. Cara buat database Upstash Redis gratis dan ambil REST URL + Token-nya.
+3. Cara deploy image ghcr.io/fzrilsh/pr-automation:latest di Render.com dan isi 5 Environment Variables Upstash.
+4. Cara setup UptimeRobot supaya Render tidak tidur.
+5. Cara menyelesaikan Setup Wizard 4 langkah di web (/login dan /onboarding).
+Tunggu konfirmasi saya di setiap langkah sebelum lanjut ke langkah berikutnya.
+```
+
+### 2. Contoh Prompt — Pasang di VPS Pribadi (Ubuntu / Debian)
+
+```text
+Tolong pandu saya pasang dan jalankan pr-automation di VPS Ubuntu/Debian pribadi saya berdasarkan User_Manual_PR_Automation.pdf yang saya lampirkan.
+Jelaskan satu per satu dengan perintah yang siap saya copy-paste ke terminal SSH:
+1. Cara cek/install Docker di VPS dan buat folder /opt/prbot/data serta /opt/prbot/logs.
+2. Cara pull dan jalankan container ghcr.io/fzrilsh/pr-automation:latest dengan volume folder yang benar (bukan mount file tunggal).
+3. Cara buka dashboard dari browser (termasuk jika port 8080 diblokir firewall VPS/UFW).
+4. Panduan menyelesaikan Wizard 4 langkah di web sampai bot jalan.
+```
+
+### 3. Contoh Prompt — Pasang di Komputer / Laptop Lokal (Windows / Mac / Linux)
+
+```text
+Tolong pandu saya jalankan pr-automation di komputer lokal saya (sebutkan OS Anda: Windows 11 / macOS / Linux) sesuai file User_Manual_PR_Automation.pdf yang saya lampirkan.
+Saya pemula, tolong arahkan bertahap:
+1. Cara install dan menyalakan Docker Desktop (atau Docker di Linux).
+2. Perintah lengkap membuat folder data & logs lalu menjalankan container ghcr.io/fzrilsh/pr-automation:latest sesuai OS saya.
+3. Cara buka http://localhost:8080/login dan menyelesaikan Wizard 4 langkah sampai selesai.
+4. Cara mengatasi jika port 8080 bentrok dengan aplikasi lain.
+```
+
+### 4. Contoh Prompt — Pasang di HP Android Lokal (Termux + udocker)
+
+```text
+Tolong pandu saya jalankan pr-automation di HP Android saya (sebutkan merk/tipe HP dan versi Android Anda) memakai Termux + udocker sesuai User_Manual_PR_Automation.pdf yang saya lampirkan.
+Tolong pandu satu langkah demi satu langkah:
+1. Cara memastikan saya memakai Termux dari F-Droid dan mengecek apakah HP saya 64-bit (uname -m). Jika ternyata 32-bit, arahkan saya ke opsi Render.com.
+2. Perintah pasang udocker, pull image ghcr.io/fzrilsh/pr-automation:latest, buat container, dan jalankan.
+3. Cara membuka web dashboard di browser HP (kenapa pakai 127.0.0.1:8080 bukan 0.0.0.0, dan cara ganti port jika bentrok).
+4. Solusi jika muncul error PRoot/udocker (ganti --execmode=P2 atau F3) dan cara menjaga Termux tidak mati di background (wake-lock, battery optimization, dan Phantom Process Killer Android 12+).
+```
+
+> [!TIP]
+> Jika di tengah jalan muncul error, cukup **screenshot atau salin teks error-nya**, lalu kirim ke chat AI yang sama (yang sudah dilampiri PDF manual book) dan ketik: *"Muncul error ini saat langkah ke-X, apa penyebabnya dan perintah apa yang harus saya jalankan?"*
+
 ## Privasi & Keamanan Data
 
 Aplikasi ini berjalan secara **self-hosted** di perangkat, VPS, atau layanan hosting milik Anda sendiri.
