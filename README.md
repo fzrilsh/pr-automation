@@ -52,9 +52,9 @@ Kalau Anda masih bingung dengan istilah teknis atau baru pertama kali setup, And
 **Cara paling efektif agar jawaban AI akurat (tidak mengarang perintah):**
 1. **Unduh dulu buku manual:** [`docs/User_Manual_PR_Automation.pdf`](./docs/User_Manual_PR_Automation.pdf).
 2. **Upload / lampirkan file PDF tersebut ke chat AI** (ChatGPT, Gemini, Claude, dll.), lalu salin salah satu contoh prompt di bawah sesuai tempat Anda ingin memasang bot.
-3. **Jangan bagikan data rahasia** (password, API Key Kernel.sh, atau token Upstash asli) ke dalam chat AI — isi bagian tersebut langsung oleh Anda sendiri.
+3. **Jangan bagikan data rahasia** (password, API Key Kernel.sh, atau token Upstash asli) ke dalam chat AI. Isi bagian tersebut langsung oleh Anda sendiri.
 
-### 1. Contoh Prompt — Pasang Gratis di Render.com (24 Jam)
+### 1. Contoh Prompt: Pasang Gratis di Render.com (24 Jam)
 
 ```text
 Tolong pandu saya pasang project pr-automation ini di Render.com (gratis) sampai bot jalan 24 jam, berdasarkan file User_Manual_PR_Automation.pdf yang saya lampirkan.
@@ -67,7 +67,7 @@ Saya awam IT, jadi jelaskan langkah demi langkah dengan bahasa sederhana:
 Tunggu konfirmasi saya di setiap langkah sebelum lanjut ke langkah berikutnya.
 ```
 
-### 2. Contoh Prompt — Pasang di VPS Pribadi (Ubuntu / Debian)
+### 2. Contoh Prompt: Pasang di VPS Pribadi (Ubuntu / Debian)
 
 ```text
 Tolong pandu saya pasang dan jalankan pr-automation di VPS Ubuntu/Debian pribadi saya berdasarkan User_Manual_PR_Automation.pdf yang saya lampirkan.
@@ -78,7 +78,7 @@ Jelaskan satu per satu dengan perintah yang siap saya copy-paste ke terminal SSH
 4. Panduan menyelesaikan Wizard 4 langkah di web sampai bot jalan.
 ```
 
-### 3. Contoh Prompt — Pasang di Komputer / Laptop Lokal (Windows / Mac / Linux)
+### 3. Contoh Prompt: Pasang di Komputer / Laptop Lokal (Windows / Mac / Linux)
 
 ```text
 Tolong pandu saya jalankan pr-automation di komputer lokal saya (sebutkan OS Anda: Windows 11 / macOS / Linux) sesuai file User_Manual_PR_Automation.pdf yang saya lampirkan.
@@ -89,7 +89,7 @@ Saya pemula, tolong arahkan bertahap:
 4. Cara mengatasi jika port 8080 bentrok dengan aplikasi lain.
 ```
 
-### 4. Contoh Prompt — Pasang di HP Android Lokal (Termux + udocker)
+### 4. Contoh Prompt: Pasang di HP Android Lokal (Termux + udocker)
 
 ```text
 Tolong pandu saya jalankan pr-automation di HP Android saya (sebutkan merk/tipe HP dan versi Android Anda) memakai Termux + udocker sesuai User_Manual_PR_Automation.pdf yang saya lampirkan.
@@ -110,10 +110,10 @@ Aplikasi ini berjalan secara **self-hosted** di perangkat, VPS, atau layanan hos
 - **Penyimpanan Data Mandiri:** Pengaturan, status setup, dan catatan aktivitas disimpan langsung di folder volume Anda (`/app/data` dan `/app/logs`, termasuk `data/settings.json`, `data/session.json`, dan `logs/processed.json`). Jika Anda memakai mode cloud (seperti Render) dan mengisi kredensial **Upstash Redis**, data tersebut disimpan di akun Upstash milik Anda sendiri.
 - **Perlindungan Akses & Rahasia:** Akses dashboard dikunci dengan password yang Anda buat sendiri di `/login`. Cookie sesi `pr.social` mode single disimpan terpisah di `data/session.json`, dan seluruh field rahasia di menu Settings web disamarkan secara default.
 - **Data yang Dikirim ke Luar:** Aplikasi **tidak** mengumpulkan atau mengirimkan password dashboard, password `pr.social`, password Instagram, maupun API Key Kernel.sh Anda ke server pengembang. Koneksi keluar hanya dilakukan ke:
-  - **`pr.social`** — untuk login, verifikasi akun sosial, serta mengambil dan menyelesaikan tugas.
-  - **`Kernel.sh` (`api.onkernel.com`)** — untuk menjalankan sesi browser cloud (termasuk saat Anda login Instagram langsung melalui Live View pada profil Kernel milik Anda sendiri).
-  - **`pr-validation.fazrilsh.com`** — khusus untuk memverifikasi status referral akun `pr.social` menggunakan cookie sesi (`kd` dan `token`); tidak ada password maupun kredensial Instagram yang dikirim ke server validasi ini.
-  - **Upstash Redis** *(opsional)* — hanya aktif jika Anda mengonfigurasi `UPSTASH_REDIS_REST_URL` dan `UPSTASH_REDIS_REST_TOKEN`.
+  - **`pr.social`**: untuk login, verifikasi akun sosial, serta mengambil dan menyelesaikan tugas.
+  - **`Kernel.sh` (`api.onkernel.com`)**: untuk menjalankan sesi browser cloud (termasuk saat Anda login Instagram langsung melalui Live View pada profil Kernel milik Anda sendiri).
+  - **`pr-validation.fazrilsh.com`**: khusus untuk memverifikasi status referral akun `pr.social` menggunakan cookie sesi (`kd` dan `token`); tidak ada password maupun kredensial Instagram yang dikirim ke server validasi ini.
+  - **Upstash Redis** *(opsional)*: hanya aktif jika Anda mengonfigurasi `UPSTASH_REDIS_REST_URL` dan `UPSTASH_REDIS_REST_TOKEN`.
 - **Kendali Penuh Pengguna:** Anda dapat menghapus seluruh data aplikasi kapan saja dengan menghapus folder `data` dan `logs` di host (serta menghapus data di Upstash dan profil di dashboard Kernel.sh jika digunakan), lalu menghentikan container.
 
 ## Lisensi
