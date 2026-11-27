@@ -45,6 +45,19 @@ Setelah container menyala, buka **`http://localhost:8080/login`** di browser And
 - Default port: `8080` (dapat diatur lewat environment variable `PORT` atau `WEB_PORT`).
 - Endpoint healthcheck: `GET /healthz`.
 
+## Privasi & Keamanan Data
+
+Aplikasi ini berjalan secara **self-hosted** di perangkat, VPS, atau layanan hosting milik Anda sendiri.
+
+- **Penyimpanan Data Mandiri:** Pengaturan, status setup, dan catatan aktivitas disimpan langsung di folder volume Anda (`/app/data` dan `/app/logs`, termasuk `data/settings.json`, `data/session.json`, dan `logs/processed.json`). Jika Anda memakai mode cloud (seperti Render) dan mengisi kredensial **Upstash Redis**, data tersebut disimpan di akun Upstash milik Anda sendiri.
+- **Perlindungan Akses & Rahasia:** Akses dashboard dikunci dengan password yang Anda buat sendiri di `/login`. Cookie sesi `pr.social` mode single disimpan terpisah di `data/session.json`, dan seluruh field rahasia di menu Settings web disamarkan secara default.
+- **Data yang Dikirim ke Luar:** Aplikasi **tidak** mengumpulkan atau mengirimkan password dashboard, password `pr.social`, password Instagram, maupun API Key Kernel.sh Anda ke server pengembang. Koneksi keluar hanya dilakukan ke:
+  - **`pr.social`** — untuk login, verifikasi akun sosial, serta mengambil dan menyelesaikan tugas.
+  - **`Kernel.sh` (`api.onkernel.com`)** — untuk menjalankan sesi browser cloud (termasuk saat Anda login Instagram langsung melalui Live View pada profil Kernel milik Anda sendiri).
+  - **`pr-validation.fazrilsh.com`** — khusus untuk memverifikasi status referral akun `pr.social` menggunakan cookie sesi (`kd` dan `token`); tidak ada password maupun kredensial Instagram yang dikirim ke server validasi ini.
+  - **Upstash Redis** *(opsional)* — hanya aktif jika Anda mengonfigurasi `UPSTASH_REDIS_REST_URL` dan `UPSTASH_REDIS_REST_TOKEN`.
+- **Kendali Penuh Pengguna:** Anda dapat menghapus seluruh data aplikasi kapan saja dengan menghapus folder `data` dan `logs` di host (serta menghapus data di Upstash dan profil di dashboard Kernel.sh jika digunakan), lalu menghentikan container.
+
 ## Lisensi
 
 [MIT](./LICENSE) · Author: Fazril
