@@ -10,15 +10,24 @@ Distribusi resmi hanya berupa **container image** di GitHub Container Registry (
 [`docs/User_Manual_PR_Automation.pdf`](./docs/User_Manual_PR_Automation.pdf)
 
 Daftar isi panduan:
-1. **Yang harus disiapkan** - akun PR.social wajib melalui referral `https://pr.social/?ref=d8b72f84`, API Key Kernel.sh, syarat akun Instagram, dan arsitektur JSON.
-2. **Kernel.sh & syarat Instagram** - cukup ambil API Key saja (profil browser dibuat otomatis dari web).
+1. **Yang harus disiapkan** - akun PR.social wajib melalui referral `https://pr.social/?ref=d8b72f84`, API Key Kernel.sh, syarat akun Instagram, **Crypto Wallet untuk withdraw**, dan cara kerja penyimpanan JSON.
+2. **Daftar Kernel.sh, pr.social & syarat Instagram** - cukup ambil API Key saja (profil browser dibuat otomatis dari web).
 3. **Setup awal di web** - buat password di `/login`, lalu selesaikan Wizard 4 langkah di `/onboarding` (Kernel.sh, pr.social referral gate, bio-verify Instagram, dan Live View login + matikan browser).
 4. **Pasang di Render** - gratis tanpa kartu kredit + Upstash Redis & UptimeRobot agar tetap aktif 24 jam.
-5. **Pasang di VPS** - tarik image GHCR & mount `/app/data` dan `/app/logs`.
-6. **Laptop / PC & HP Android** - jalankan lewat Docker Desktop atau Termux + `udocker` tanpa root dan tanpa clone repo.
-7. **Troubleshooting** - solusi kendala onboarding, bio-verify, JSON, dan kredit Kernel.
-8. **Menu Settings di Web** - penjelasan lengkap seluruh field konfigurasi.
-9. **Update image ke `latest`** - tarik image baru tanpa setup ulang.
+5. **Pasang di Laptop / PC** - jalankan lewat Docker Desktop (Windows, Mac, Linux) tanpa clone repo.
+6. **Pasang di HP Android (Termux + `udocker`)** - syarat wajib HP 64-bit, pemahaman IP/port, solusi PRoot, dan agar tidak mati di background.
+7. **Pasang di VPS** - tarik image GHCR & mount `/app/data` dan `/app/logs`.
+8. **Tanya Jawab & Solusi Masalah** - solusi kendala onboarding, bio-verify, JSON, kredit Kernel, HP 32-bit, dan PRoot.
+9. **Menu Pengaturan di Web** - penjelasan lengkap tiap setelan dan mode lokal vs hosted.
+10. **Update image ke `latest`** - tarik image baru tanpa setup ulang.
+
+## Syarat Wajib Sebelum Mulai
+
+- **Akun Kernel.sh:** Cukup buat API Key saja (profil browser dibuat otomatis lewat web wizard).
+- **Akun pr.social:** Wajib mendaftar melalui link referral `https://pr.social/?ref=d8b72f84`.
+- **Akun Instagram:** Publik (tidak dikunci), memiliki foto profil, minimal 5 postingan, dan username tidak mengandung 5 angka berurutan.
+- **Crypto Wallet (Wajib untuk Withdraw):** Penarikan saldo/hasil di pr.social harus menggunakan **Crypto Wallet** (dompet kripto seperti Trust Wallet, MetaMask, atau dompet aplikasi exchange crypto). Siapkan wallet Anda sebelum mulai.
+- **Perangkat / Hosting:** Render.com (gratis), VPS, Laptop/PC (Docker), atau HP Android 64-bit (Termux F-Droid + `udocker`).
 
 ## Quick Start (Docker)
 
