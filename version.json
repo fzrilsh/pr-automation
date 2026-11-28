@@ -1,10 +1,10 @@
 {
-  "version": "1.3.2",
+  "version": "1.3.3",
   "releasedAt": "2026-11-28",
   "image": "ghcr.io/fzrilsh/pr-automation:latest",
   "notes": [
-    "Memperbaiki tampilan kartu riwayat pencairan di menu Dompet agar alamat dompet membungkus rapi dan tidak melebar keluar layar mobile",
-    "Merapikan baris nominal penarikan di mobile dengan label yang jelas serta merampingkan tinggi item menu navigasi",
+    "Merampingkan jarak antar item pada menu navigasi mobile agar lebih padat dan mudah dibaca",
+    "Memperbaiki tampilan kartu riwayat pencairan dan nominal penarikan di menu Dompet untuk layar mobile",
     "Memperbaiki status queue (Dalam Antrean) pada detail progres penarikan di menu Dompet"
   ],
   "announcement": {
