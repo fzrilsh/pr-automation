@@ -1,11 +1,11 @@
 {
-  "version": "1.3.3",
+  "version": "1.3.4",
   "releasedAt": "2026-11-28",
   "image": "ghcr.io/fzrilsh/pr-automation:latest",
   "notes": [
-    "Merampingkan jarak antar item pada menu navigasi mobile agar lebih padat dan mudah dibaca",
-    "Memperbaiki tampilan kartu riwayat pencairan dan nominal penarikan di menu Dompet untuk layar mobile",
-    "Memperbaiki status queue (Dalam Antrean) pada detail progres penarikan di menu Dompet"
+    "Memperbaiki toggle Tampilkan data rahasia di halaman Pengaturan agar langsung menampilkan teks asli, serta menyembunyikan kolom sesi internal (kd dan token) agar tidak tersentuh pengguna",
+    "Menambahkan penanda menu kategori aktif secara otomatis saat scroll maupun klik di halaman Pengaturan",
+    "Menyempurnakan tampilan mobile pada menu navigasi dan riwayat pencairan Dompet"
   ],
   "announcement": {
     "id": "info-welcome-2026-11-28",
