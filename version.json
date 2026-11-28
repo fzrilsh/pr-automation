@@ -6,10 +6,5 @@
     "Memindahkan pengaturan Kernel headless dan saveProfile ke masing-masing akun di Daftar Akun agar tidak bentrok dengan toggle global yang tersembunyi",
     "Menambahkan notifikasi pembaruan versi otomatis di dashboard dengan panduan perintah update sesuai perangkat (Termux udocker, Render, VPS, Laptop)"
   ],
-  "announcement": {
-    "id": "info-test-2026-11-28",
-    "level": "info",
-    "title": "TESTING",
-    "message": "JUAN ANJINGGGGG."
-  }
+  "announcement": null
 }
