@@ -1,10 +1,11 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "releasedAt": "2026-11-28",
   "image": "ghcr.io/fzrilsh/pr-automation:latest",
   "notes": [
-    "Memindahkan pengaturan Kernel headless dan saveProfile ke masing-masing akun di Daftar Akun agar tidak bentrok dengan toggle global yang tersembunyi",
-    "Menambahkan notifikasi pembaruan versi otomatis di dashboard dengan panduan perintah update sesuai perangkat (Termux udocker, Render, VPS, Laptop)"
+    "Menambahkan mode Surfing 24 jam yang berjalan paralel bersamaan dengan tugas Instagram (tanpa menghabiskan kuota browser Kernel)",
+    "Menambahkan panel laporan Mode Surfing di dashboard (pendapatan hari ini/total, saldo tertahan & pending, kuota limit per jam/hari, grafik 14 hari, dan tabel riwayat kunjungan)",
+    "Menambahkan kontrol Mulai/Hentikan/Mulai Ulang khusus Surfing di dashboard serta opsi SURF_ENABLED, SURF_TIMEZONE_OFFSET, dan SURF_EMPTY_POLL_SEC di Pengaturan"
   ],
   "announcement": {
     "id": "info-welcome-2026-11-28",
