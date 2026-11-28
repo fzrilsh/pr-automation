@@ -1,11 +1,11 @@
 {
-  "version": "1.3.0",
+  "version": "1.3.1",
   "releasedAt": "2026-11-28",
   "image": "ghcr.io/fzrilsh/pr-automation:latest",
   "notes": [
-    "Menambahkan menu Dompet (/wallet) untuk melihat saldo, riwayat penghasilan harian, riwayat pencairan, serta mengajukan penarikan saldo (withdraw) dengan konfirmasi detail dan pelacakan progres penarikan",
-    "Mendesain ulang tampilan web secara menyeluruh dari desktop hingga mobile (navbar, kartu akun, tabel responsif, grafik 14 hari, dialog konfirmasi, dan footer) dengan bahasa yang lebih mudah dipahami",
-    "Menghapus tombol Info Sistem dari navbar dan menambahkan Syarat & Ketentuan di README"
+    "Memperbaiki tampilan progres dan status penarikan saldo di menu Dompet saat status dari server adalah queue (Dalam Antrean)",
+    "Menambahkan menu Dompet (/wallet) untuk melihat saldo, riwayat penghasilan harian, riwayat pencairan, serta mengajukan penarikan saldo (withdraw)",
+    "Redesign UI/UX menyeluruh untuk desktop dan mobile dengan bahasa yang lebih mudah dipahami"
   ],
   "announcement": {
     "id": "info-welcome-2026-11-28",
