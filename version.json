@@ -1,11 +1,11 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "releasedAt": "2026-11-28",
   "image": "ghcr.io/fzrilsh/pr-automation:latest",
   "notes": [
-    "Menambahkan mode Surfing 24 jam yang berjalan paralel bersamaan dengan tugas Instagram (tanpa menghabiskan kuota browser Kernel)",
-    "Menambahkan panel laporan Mode Surfing di dashboard (pendapatan hari ini/total, saldo tertahan & pending, kuota limit per jam/hari, grafik 14 hari, dan tabel riwayat kunjungan)",
-    "Menambahkan kontrol Mulai/Hentikan/Mulai Ulang khusus Surfing di dashboard serta opsi SURF_ENABLED, SURF_TIMEZONE_OFFSET, dan SURF_EMPTY_POLL_SEC di Pengaturan"
+    "Menambahkan menu Dompet (/wallet) untuk melihat saldo, riwayat penghasilan harian, riwayat pencairan, serta mengajukan penarikan saldo (withdraw) dengan konfirmasi detail dan pelacakan progres penarikan",
+    "Mendesain ulang tampilan web secara menyeluruh dari desktop hingga mobile (navbar, kartu akun, tabel responsif, grafik 14 hari, dialog konfirmasi, dan footer) dengan bahasa yang lebih mudah dipahami",
+    "Menghapus tombol Info Sistem dari navbar dan menambahkan Syarat & Ketentuan di README"
   ],
   "announcement": {
     "id": "info-welcome-2026-11-28",

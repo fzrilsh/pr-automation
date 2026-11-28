@@ -125,6 +125,15 @@ Aplikasi ini berjalan secara **self-hosted** di perangkat, VPS, atau layanan hos
   - **Upstash Redis** *(opsional)*: hanya aktif jika Anda mengonfigurasi `UPSTASH_REDIS_REST_URL` dan `UPSTASH_REDIS_REST_TOKEN`.
 - **Kendali Penuh Pengguna:** Anda dapat menghapus seluruh data aplikasi kapan saja dengan menghapus folder `data` dan `logs` di host (serta menghapus data di Upstash dan profil di dashboard Kernel.sh jika digunakan), lalu menghentikan container.
 
+## Syarat & Ketentuan
+
+Penggunaan aplikasi ini sepenuhnya atas keputusan dan tanggung jawab Anda sendiri. Dengan mengunduh, memasang, menjalankan, atau menggunakan aplikasi ini, Anda dianggap telah membaca, memahami, dan menyetujui ketentuan berikut:
+
+- **Risiko Akun Ditanggung Sendiri:** Segala risiko yang mungkin timbul akibat penggunaan automasi, termasuk pembatasan aktivitas (action block), pembatasan fitur sementara atau permanen, hingga penangguhan atau pemblokiran akun media sosial (Instagram maupun pr.social), sepenuhnya menjadi tanggung jawab pengguna.
+- **Tanpa Jaminan:** Aplikasi disediakan sebagaimana adanya tanpa jaminan bebas dari gangguan atau pembatasan dari pihak ketiga (Instagram, pr.social, maupun layanan browser cloud).
+- **Pembebasan Tanggung Jawab:** Pengembang tidak bertanggung jawab atas kerugian materiil maupun non-materiil, kehilangan akses akun, atau dampak lain yang timbul dari penggunaan aplikasi ini.
+- **Persetujuan Otomatis:** Menggunakan aplikasi ini berarti Anda memahami dan menyetujui seluruh syarat, ketentuan, serta risiko yang kemungkinan akan didapat.
+
 ## Lisensi
 
 [MIT](./LICENSE) · Author: Fazril
