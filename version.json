@@ -1,10 +1,9 @@
 {
-  "version": "1.3.7",
+  "version": "1.3.8",
   "releasedAt": "2026-11-29",
   "image": "ghcr.io/fzrilsh/pr-automation:latest",
   "notes": [
-    "Memperbaiki mode unfollow agar dapat menemukan dan membuka modal Following pada tampilan profil Instagram terbaru (href=\"#\") serta mendeteksi kesiapan modal untuk daftar pendek maupun panjang",
-    "Memperbarui pesan error instagram dan handle beberapa error yang fatal."
+    "Menampilkan badge LOGGED OUT dan arahan login ulang ke /setup-social saat sesi Instagram di browser ter-logout, serta membersihkan status exit lama saat akun dijalankan kembali"
   ],
   "announcement": {
     "id": "info-welcome-2026-11-28",
