@@ -27,8 +27,9 @@ Bot automasi **follow**, **like**, dan **unfollow** Instagram melalui **pr.socia
 ## Ringkasan Fitur
 
 - **Dashboard Web Modern & Setup Wizard 4 Langkah:** Seluruh konfigurasi awal dilakukan langsung dari antarmuka web (`/login` dan `/onboarding`) tanpa perlu mengedit file konfigurasi secara manual.
-- **Dukungan Multi-Akun:** Mendukung mode `single`, `fallback`, dan `inone` untuk fleksibilitas pengelolaan akun.
-- **Konfigurasi Portabel Berbasis JSON:** Seluruh pengaturan dan sesi tersimpan rapi di `data/settings.json` dan `data/session.json` (serta opsional **Upstash Redis** untuk deployment cloud).
+- **Browser Lokal Terintegrasi + Live View di Web:** Jalankan browser langsung dari dalam satu container (gratis tanpa kuota cloud) dan login Instagram langsung di halaman web tanpa alat tambahan — atau tetap pilih **Browser Online (Kernel.sh)** untuk hosting ringan.
+- **Dukungan Multi-Akun:** Mendukung mode `single`, `fallback`, dan `inone` untuk fleksibilitas pengelolaan akun (setiap akun memiliki profil browser, status, dan catatan terpisah).
+- **Konfigurasi Portabel Berbasis JSON:** Seluruh pengaturan dan sesi tersimpan rapi di `data/settings.json`, `data/session.json`, dan folder `profiles` (serta opsional **Upstash Redis** untuk deployment cloud).
 - **Pemantauan Real-Time & Auto-Resume:** Pantau log aktivitas secara langsung melalui SSE dan lanjutkan eksekusi otomatis setelah masa *cooldown* berakhir.
 
 ---
@@ -41,15 +42,15 @@ Panduan lengkap instalasi dan konfigurasi dari nol hingga berjalan 24 jam tersed
 
 | Bab | Topik | Ringkasan Isi |
 | :---: | :--- | :--- |
-| **1** | **Yang Harus Disiapkan** | Akun `pr.social`, Browser Lokal atau API Key Kernel.sh, syarat akun Instagram, **Crypto Wallet** untuk withdraw, dan cara kerja penyimpanan JSON. |
-| **2** | **Daftar Kernel.sh, pr.social & Syarat Instagram** | Persiapkan akun `pr.social` (bebas untuk semua akun) dan opsional API Key Kernel.sh. |
-| **3** | **Setup Awal di Web** | Membuat password di `/login`, lalu menyelesaikan Wizard 4 langkah di `/onboarding` (Browser Lokal/Kernel.sh, akun pr.social, bio-verify Instagram, dan Live View login). |
-| **4** | **Pasang di Render** | Deployment gratis tanpa kartu kredit + Upstash Redis & UptimeRobot agar aktif 24 jam. |
-| **5** | **Pasang di Laptop / PC** | Menjalankan bot lewat Docker Desktop (Windows, macOS, Linux) tanpa clone repositori. |
-| **6** | **Pasang di HP Android** | Instalasi menggunakan Termux + `udocker`, syarat wajib HP 64-bit, pemahaman IP/port, solusi PRoot, dan tips agar tidak mati di background. |
-| **7** | **Pasang di VPS** | Menarik image GHCR serta melakukan mount volume `/app/data` dan `/app/logs`. |
-| **8** | **Tanya Jawab & Solusi Masalah** | Penanganan kendala onboarding, bio-verify, JSON, kredit Kernel, HP 32-bit, dan PRoot. |
-| **9** | **Menu Pengaturan di Web** | Penjelasan lengkap setiap opsi pengaturan serta perbedaan mode lokal dan *hosted*. |
+| **1** | **Yang Harus Disiapkan** | Akun `pr.social`, pilihan **Browser Lokal** (gratis di container) atau **Kernel.sh**, syarat akun Instagram, **Crypto Wallet** untuk withdraw, dan cara penyimpanan data. |
+| **2** | **Persiapan Akun & Browser** | Daftar `pr.social` (semua akun bebas pakai), opsional API Key Kernel.sh, dan 4 syarat akun Instagram. |
+| **3** | **Setup Awal di Web** | Membuat password di `/login`, lalu menyelesaikan Wizard 4 langkah (`/onboarding`: pilih Browser Lokal/Kernel.sh, masuk `pr.social`, bio-verify IG, dan login IG langsung di web). |
+| **4** | **Pasang di Render** | Deployment gratis tanpa kartu kredit + Upstash Redis & UptimeRobot agar aktif 24 jam (disarankan mode Kernel.sh). |
+| **5** | **Pasang di Laptop / PC** | Menjalankan bot lewat Docker Desktop (Windows, macOS, Linux) termasuk Browser Lokal langsung di container. |
+| **6** | **Pasang di HP Android** | Instalasi menggunakan Termux + `udocker`, syarat wajib HP 64-bit, pemahaman IP/port, solusi PRoot, dan rekomendasi mode Kernel.sh agar ringan. |
+| **7** | **Pasang di VPS** | Menarik image GHCR serta melakukan mount volume `/app/data`, `/app/logs`, dan `/app/profiles`. |
+| **8** | **Tanya Jawab & Solusi Masalah** | Penanganan kendala onboarding, bio-verify, JSON, sesi Instagram/Live View, HP 32-bit, dan PRoot. |
+| **9** | **Menu Pengaturan di Web** | Penjelasan lengkap setiap opsi pengaturan serta perbedaan Browser Lokal dan Kernel.sh. |
 | **10** | **Update Image ke `latest`** | Cara memperbarui container image ke versi terbaru tanpa perlu setup ulang. |
 
 ---
@@ -60,8 +61,8 @@ Pastikan seluruh kebutuhan berikut telah siap sebelum memulai proses instalasi:
 
 | Komponen | Keterangan |
 | :--- | :--- |
-| **Akun Kernel.sh** | Cukup buat **API Key** saja. Profil browser akan dibuat otomatis melalui web wizard. |
-| **Akun pr.social** | Daftar gratis langsung di [`https://pr.social`](https://pr.social). Semua akun pr.social bebas digunakan. |
+| **Akun pr.social** | Daftar gratis langsung di [`https://pr.social`](https://pr.social). Semua akun `pr.social` bebas digunakan. |
+| **Pilihan Browser** | Pilih salah satu: **Browser Lokal** (sudah tersedia langsung di container, gratis — cocok untuk Laptop/PC & VPS), atau **Browser Online (`Kernel.sh`)** dengan membuat **API Key** gratis (cocok untuk Render Free & HP Termux agar ringan RAM). |
 | **Akun Instagram** | Bersifat publik (tidak dikunci), memiliki foto profil, minimal 5 postingan, dan username tidak mengandung 5 angka berurutan. |
 | **Crypto Wallet** | **Wajib untuk withdraw.** Penarikan saldo di `pr.social` memerlukan dompet kripto (misalnya Trust Wallet, MetaMask, atau dompet aplikasi exchange kripto). |
 | **Perangkat / Hosting** | Dapat dijalankan di Render.com (gratis), VPS, Laptop/PC (Docker), atau HP Android 64-bit (Termux F-Droid + `udocker`). |
@@ -75,20 +76,23 @@ Jalankan perintah berikut untuk menarik *image* resmi dan menyalakan container:
 ```bash
 docker pull ghcr.io/fzrilsh/pr-automation:latest
 
-mkdir -p data logs
+mkdir -p data logs profiles
 docker run -d \
   --name prbot \
   --restart unless-stopped \
+  --shm-size=512m \
   -p 8080:8080 \
   -v "$PWD/data:/app/data" \
   -v "$PWD/logs:/app/logs" \
+  -v "$PWD/profiles:/app/profiles" \
   ghcr.io/fzrilsh/pr-automation:latest
 ```
 
 Setelah container aktif, buka **`http://localhost:8080/login`** melalui browser untuk membuat password dashboard dan menyelesaikan **Setup Wizard 4 langkah**.
 
 > [!IMPORTANT]
-> Gunakan mount **folder** ke `/app/data` dan `/app/logs` (bukan mount file `settings.json` tunggal) agar proses penulisan konfigurasi JSON berjalan normal tanpa error `EBUSY`.
+> - Gunakan mount **folder** ke `/app/data`, `/app/logs`, dan `/app/profiles` (bukan mount file `settings.json` tunggal) agar penulisan konfigurasi berjalan tanpa error `EBUSY` dan sesi login Instagram (saat memakai Browser Lokal) tetap awet ketika container diperbarui.
+> - Flag `--shm-size=512m` sangat disarankan jika Anda memakai **Browser Lokal** agar browser di dalam container tetap stabil.
 
 ---
 
@@ -117,7 +121,7 @@ Jika Anda baru pertama kali melakukan setup atau kurang familiar dengan istilah 
 ```text
 Tolong pandu saya pasang project pr-automation ini di Render.com (gratis) sampai bot jalan 24 jam, berdasarkan file User_Manual_PR_Automation.pdf yang saya lampirkan.
 Saya awam IT, jadi jelaskan langkah demi langkah dengan bahasa sederhana:
-1. Cara daftar akun pr.social dan opsional API Key Kernel.sh di manual.
+1. Cara daftar akun pr.social (dan API Key Kernel.sh karena di Render Free disarankan memakai Browser Online agar ringan).
 2. Cara buat database Upstash Redis gratis dan ambil REST URL + Token-nya.
 3. Cara deploy image ghcr.io/fzrilsh/pr-automation:latest di Render.com dan isi 5 Environment Variables Upstash.
 4. Cara setup UptimeRobot supaya Render tidak tidur.
@@ -135,10 +139,10 @@ Tunggu konfirmasi saya di setiap langkah sebelum lanjut ke langkah berikutnya.
 ```text
 Tolong pandu saya pasang dan jalankan pr-automation di VPS Ubuntu/Debian pribadi saya berdasarkan User_Manual_PR_Automation.pdf yang saya lampirkan.
 Jelaskan satu per satu dengan perintah yang siap saya copy-paste ke terminal SSH:
-1. Cara cek/install Docker di VPS dan buat folder /opt/prbot/data serta /opt/prbot/logs.
-2. Cara pull dan jalankan container ghcr.io/fzrilsh/pr-automation:latest dengan volume folder yang benar (bukan mount file tunggal).
+1. Cara cek/install Docker di VPS dan buat folder `/opt/prbot/data`, `/opt/prbot/logs`, serta `/opt/prbot/profiles`.
+2. Cara pull dan jalankan container `ghcr.io/fzrilsh/pr-automation:latest` dengan `--shm-size=512m` dan volume folder yang benar (bukan mount file tunggal).
 3. Cara buka dashboard dari browser (termasuk jika port 8080 diblokir firewall VPS/UFW).
-4. Panduan menyelesaikan Wizard 4 langkah di web sampai bot jalan.
+4. Panduan menyelesaikan Wizard 4 langkah di web (memilih Browser Lokal langsung di web atau Kernel.sh) sampai bot jalan.
 ```
 
 </details>
@@ -152,8 +156,8 @@ Jelaskan satu per satu dengan perintah yang siap saya copy-paste ke terminal SSH
 Tolong pandu saya jalankan pr-automation di komputer lokal saya (sebutkan OS Anda: Windows 11 / macOS / Linux) sesuai file User_Manual_PR_Automation.pdf yang saya lampirkan.
 Saya pemula, tolong arahkan bertahap:
 1. Cara install dan menyalakan Docker Desktop (atau Docker di Linux).
-2. Perintah lengkap membuat folder data & logs lalu menjalankan container ghcr.io/fzrilsh/pr-automation:latest sesuai OS saya.
-3. Cara buka http://localhost:8080/login dan menyelesaikan Wizard 4 langkah sampai selesai.
+2. Perintah lengkap membuat folder data, logs, & profiles lalu menjalankan container `ghcr.io/fzrilsh/pr-automation:latest` (dengan `--shm-size=512m`) sesuai OS saya.
+3. Cara buka http://localhost:8080/login dan menyelesaikan Wizard 4 langkah (memilih Browser Lokal gratis di halaman web atau Kernel.sh) sampai selesai.
 4. Cara mengatasi jika port 8080 bentrok dengan aplikasi lain.
 ```
 
@@ -184,17 +188,17 @@ Tolong pandu satu langkah demi satu langkah:
 
 Aplikasi ini dirancang secara **self-hosted** dan berjalan sepenuhnya di perangkat, VPS, atau layanan hosting milik Anda sendiri.
 
-- **Penyimpanan Data Mandiri:** Pengaturan, status setup, dan catatan aktivitas disimpan langsung pada volume lokal Anda (`/app/data` dan `/app/logs`, mencakup `data/settings.json`, `data/session.json`, dan `logs/processed.json`). Pada deployment cloud (seperti Render) yang mengaktifkan **Upstash Redis**, data tersebut tersimpan di akun Upstash milik Anda sendiri.
+- **Penyimpanan Data Mandiri:** Pengaturan, status setup, catatan aktivitas, dan profil browser lokal disimpan langsung pada volume lokal Anda (`/app/data`, `/app/logs`, dan `/app/profiles`, mencakup `data/settings.json`, `data/session.json`, dan `logs/processed.json`). Pada deployment cloud (seperti Render) yang mengaktifkan **Upstash Redis**, pengaturan dan riwayat tersimpan di akun Upstash milik Anda sendiri.
 - **Perlindungan Akses & Rahasia:** Akses dashboard dilindungi oleh password yang Anda tentukan sendiri di `/login`. Cookie sesi `pr.social` pada mode `single` disimpan terpisah di `data/session.json`, dan seluruh field sensitif pada halaman *Settings* disamarkan secara default.
 - **Koneksi Jaringan Keluar:** Aplikasi **tidak** mengumpulkan atau mengirimkan password dashboard, password `pr.social`, password Instagram, maupun API Key Kernel.sh ke server pengembang. Koneksi keluar hanya ditujukan ke layanan berikut:
 
 | Layanan Tujuan | Kegunaan |
 | :--- | :--- |
 | **`pr.social`** | Login, verifikasi akun sosial, serta mengambil dan menyelesaikan tugas. |
-| **`Kernel.sh` (`api.onkernel.com`)** | Menjalankan sesi browser cloud (termasuk saat Anda login Instagram langsung melalui Live View pada profil Kernel milik Anda sendiri). |
+| **`Kernel.sh` (`api.onkernel.com`)** *(opsional)* | Hanya digunakan apabila Anda memilih mode **Browser Online (Kernel.sh)** untuk menjalankan sesi browser cloud milik Anda sendiri. |
 | **Upstash Redis** *(opsional)* | Hanya aktif apabila Anda mengonfigurasi `UPSTASH_REDIS_REST_URL` dan `UPSTASH_REDIS_REST_TOKEN`. |
 
-- **Kendali Penuh Pengguna:** Anda dapat menghapus seluruh data aplikasi kapan saja dengan menghentikan container serta menghapus folder `data` dan `logs` di host (beserta data pada Upstash dan profil pada dashboard Kernel.sh apabila digunakan).
+- **Kendali Penuh Pengguna:** Anda dapat menghapus seluruh data aplikasi kapan saja dengan menghentikan container serta menghapus folder `data`, `logs`, dan `profiles` di host (beserta data pada Upstash dan profil pada dashboard Kernel.sh apabila digunakan).
 
 ---
 
