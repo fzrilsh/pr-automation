@@ -41,9 +41,9 @@ Panduan lengkap instalasi dan konfigurasi dari nol hingga berjalan 24 jam tersed
 
 | Bab | Topik | Ringkasan Isi |
 | :---: | :--- | :--- |
-| **1** | **Yang Harus Disiapkan** | Akun `pr.social` via referral `https://pr.social/?ref=d8b72f84`, API Key Kernel.sh, syarat akun Instagram, **Crypto Wallet** untuk withdraw, dan cara kerja penyimpanan JSON. |
-| **2** | **Daftar Kernel.sh, pr.social & Syarat Instagram** | Cukup siapkan API Key Kernel.sh saja (profil browser dibuat otomatis dari web). |
-| **3** | **Setup Awal di Web** | Membuat password di `/login`, lalu menyelesaikan Wizard 4 langkah di `/onboarding` (Kernel.sh, pr.social referral gate, bio-verify Instagram, dan Live View login + matikan browser). |
+| **1** | **Yang Harus Disiapkan** | Akun `pr.social`, Browser Lokal atau API Key Kernel.sh, syarat akun Instagram, **Crypto Wallet** untuk withdraw, dan cara kerja penyimpanan JSON. |
+| **2** | **Daftar Kernel.sh, pr.social & Syarat Instagram** | Persiapkan akun `pr.social` (bebas untuk semua akun) dan opsional API Key Kernel.sh. |
+| **3** | **Setup Awal di Web** | Membuat password di `/login`, lalu menyelesaikan Wizard 4 langkah di `/onboarding` (Browser Lokal/Kernel.sh, akun pr.social, bio-verify Instagram, dan Live View login). |
 | **4** | **Pasang di Render** | Deployment gratis tanpa kartu kredit + Upstash Redis & UptimeRobot agar aktif 24 jam. |
 | **5** | **Pasang di Laptop / PC** | Menjalankan bot lewat Docker Desktop (Windows, macOS, Linux) tanpa clone repositori. |
 | **6** | **Pasang di HP Android** | Instalasi menggunakan Termux + `udocker`, syarat wajib HP 64-bit, pemahaman IP/port, solusi PRoot, dan tips agar tidak mati di background. |
@@ -61,7 +61,7 @@ Pastikan seluruh kebutuhan berikut telah siap sebelum memulai proses instalasi:
 | Komponen | Keterangan |
 | :--- | :--- |
 | **Akun Kernel.sh** | Cukup buat **API Key** saja. Profil browser akan dibuat otomatis melalui web wizard. |
-| **Akun pr.social** | Wajib mendaftar melalui tautan referral resmi: [`https://pr.social/?ref=d8b72f84`](https://pr.social/?ref=d8b72f84). |
+| **Akun pr.social** | Daftar gratis langsung di [`https://pr.social`](https://pr.social). Semua akun pr.social bebas digunakan. |
 | **Akun Instagram** | Bersifat publik (tidak dikunci), memiliki foto profil, minimal 5 postingan, dan username tidak mengandung 5 angka berurutan. |
 | **Crypto Wallet** | **Wajib untuk withdraw.** Penarikan saldo di `pr.social` memerlukan dompet kripto (misalnya Trust Wallet, MetaMask, atau dompet aplikasi exchange kripto). |
 | **Perangkat / Hosting** | Dapat dijalankan di Render.com (gratis), VPS, Laptop/PC (Docker), atau HP Android 64-bit (Termux F-Droid + `udocker`). |
@@ -117,7 +117,7 @@ Jika Anda baru pertama kali melakukan setup atau kurang familiar dengan istilah 
 ```text
 Tolong pandu saya pasang project pr-automation ini di Render.com (gratis) sampai bot jalan 24 jam, berdasarkan file User_Manual_PR_Automation.pdf yang saya lampirkan.
 Saya awam IT, jadi jelaskan langkah demi langkah dengan bahasa sederhana:
-1. Cara bikin akun & API Key Kernel.sh dan daftar pr.social lewat link referral di manual.
+1. Cara daftar akun pr.social dan opsional API Key Kernel.sh di manual.
 2. Cara buat database Upstash Redis gratis dan ambil REST URL + Token-nya.
 3. Cara deploy image ghcr.io/fzrilsh/pr-automation:latest di Render.com dan isi 5 Environment Variables Upstash.
 4. Cara setup UptimeRobot supaya Render tidak tidur.
@@ -192,7 +192,6 @@ Aplikasi ini dirancang secara **self-hosted** dan berjalan sepenuhnya di perangk
 | :--- | :--- |
 | **`pr.social`** | Login, verifikasi akun sosial, serta mengambil dan menyelesaikan tugas. |
 | **`Kernel.sh` (`api.onkernel.com`)** | Menjalankan sesi browser cloud (termasuk saat Anda login Instagram langsung melalui Live View pada profil Kernel milik Anda sendiri). |
-| **`pr-validation.fazrilsh.com`** | Memverifikasi status referral akun `pr.social` menggunakan cookie sesi (`kd` dan `token`). Tidak ada password maupun kredensial Instagram yang dikirim ke server validasi ini. |
 | **Upstash Redis** *(opsional)* | Hanya aktif apabila Anda mengonfigurasi `UPSTASH_REDIS_REST_URL` dan `UPSTASH_REDIS_REST_TOKEN`. |
 
 - **Kendali Penuh Pengguna:** Anda dapat menghapus seluruh data aplikasi kapan saja dengan menghentikan container serta menghapus folder `data` dan `logs` di host (beserta data pada Upstash dan profil pada dashboard Kernel.sh apabila digunakan).

@@ -1,12 +1,13 @@
 {
-  "version": "1.4.0",
-  "releasedAt": "2026-11-30",
+  "version": "1.6.0",
+  "releasedAt": "2026-12-01",
   "image": "ghcr.io/fzrilsh/pr-automation:latest",
   "notes": [
-    "Memperbaiki deadlock saat akun Instagram ter-logout/bermasalah agar status bot & badge di dashboard langsung berhenti dan tidak lagi tampil hijau",
-    "Menambahkan dukungan multi-akun Browser Lokal (cdpUrl per-akun, mode hemat ephemeral on-demand, auto-navigate Instagram, & rewrite WebSocket CDP)",
-    "Menambahkan modal cek kebutuhan Browser Lokal saat memilih opsi browser lokal di Onboarding & Pengaturan (default tetap Kernel.sh)",
-    "Menambahkan deteksi Instagram challenge/suspended (kode 78) dan silent block (kode 77) tanpa auto-restart, serta template container chrome-ig"
+    "Menambahkan browser lokal terintegrasi multi-profil dengan layar login Instagram langsung di halaman web (tanpa controller terpisah, VNC eksternal, atau SSH tunnel)",
+    "Mengemas ulang aplikasi ke dalam satu container multi-arch siap pakai untuk mode browser online maupun browser lokal",
+    "Menyederhanakan tampilan pengaturan dan status browser lokal di Onboarding, Pengaturan, Dashboard, dan Setup IG",
+    "Menghapus seluruh syarat wajib referral owner sehingga semua akun pr.social bebas memakai aplikasi ini",
+    "Memperbarui README serta Buku Manual PDF untuk akses terbuka tanpa referral dan menghilangkan validasi referral"
   ],
   "announcement": {
     "id": "info-welcome-2026-11-28",
