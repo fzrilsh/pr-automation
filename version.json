@@ -1,13 +1,11 @@
 {
-  "version": "1.6.0",
+  "version": "1.6.1",
   "releasedAt": "2026-12-01",
   "image": "ghcr.io/fzrilsh/pr-automation:latest",
   "notes": [
-    "Menambahkan browser lokal terintegrasi multi-profil dengan layar login Instagram langsung di halaman web (tanpa controller terpisah, VNC eksternal, atau SSH tunnel)",
-    "Mengemas ulang aplikasi ke dalam satu container multi-arch siap pakai untuk mode browser online maupun browser lokal",
-    "Menyederhanakan tampilan pengaturan dan status browser lokal di Onboarding, Pengaturan, Dashboard, dan Setup IG",
-    "Menghapus seluruh syarat wajib referral owner sehingga semua akun pr.social bebas memakai aplikasi ini",
-    "Memperbarui README serta Buku Manual PDF untuk akses terbuka tanpa referral dan menghilangkan validasi referral"
+    "Menambahkan dukungan Paste (Cmd+V / Ctrl+V & tombol Tempel) langsung ke browser Live View untuk mempermudah tempel password atau OTP tanpa mengetik manual",
+    "Memperbaiki bug edit slot akun di Pengaturan: mengganti email atau password kini otomatis menghapus cookie sesi pr.social lama (termasuk di profil Chromium lokal) dan cache dashboard agar info akun langsung ter-update",
+    "Mengaktifkan login pr.social otomatis saat menekan tombol Perbarui Info di Dashboard bila akun belum memiliki sesi aktif, sehingga tidak perlu menyalakan bot lebih dulu untuk melihat info akun & koneksi Instagram"
   ],
   "announcement": {
     "id": "info-welcome-2026-11-28",
