@@ -1,11 +1,11 @@
 {
-  "version": "1.6.2",
+  "version": "1.6.3",
   "releasedAt": "2026-12-01",
   "image": "ghcr.io/fzrilsh/pr-automation:latest",
   "notes": [
-    "Memperbaiki sesi browser lokal (CDP 9221) yang terputus di tengah jalan karena idle timer tidak di-refresh saat bot aktif, serta menambah auto-recovery bila koneksi CDP terputus",
-    "Memperbaiki worker surfing agar menangani status `restricted`/`off`/`elsewhere` huruf kecil dengan rapi dan otomatis me-restart worker surfing saat cookie atau konfigurasi akun diperbarui",
-    "Menambahkan paket `wget` ke dalam image Docker agar healthcheck container berjalan normal (`healthy`)"
+    "Menangani gangguan server `pr.social` (`HTTP 5xx` / `Server error`) saat fetch maupun start task dengan jeda backoff otomatis (30 detik hingga 10 menit), menutup browser sementara, serta menampilkan pesan log yang jelas bahwa error berasal dari server `pr.social`",
+    "Mencegah daftar task ditandai `Attempted` saat gagal claim akibat gangguan server `pr.social` (yang sebelumnya memicu log palsu `Antrean kosong`) dan tidak memanaskan browser sebelum `/start` berhasil saat sedang pemulihan",
+    "Menyesuaikan `POST /api/tasks/:id/start` agar mengirim payload JSON `{}` sesuai frontend `pr.social`"
   ],
   "announcement": {
     "id": "info-welcome-2026-11-28",
