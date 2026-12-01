@@ -1,11 +1,11 @@
 {
-  "version": "1.6.1",
+  "version": "1.6.2",
   "releasedAt": "2026-12-01",
   "image": "ghcr.io/fzrilsh/pr-automation:latest",
   "notes": [
-    "Menambahkan dukungan Paste (Cmd+V / Ctrl+V & tombol Tempel) langsung ke browser Live View untuk mempermudah tempel password atau OTP tanpa mengetik manual",
-    "Memperbaiki bug edit slot akun di Pengaturan: mengganti email atau password kini otomatis menghapus cookie sesi pr.social lama (termasuk di profil Chromium lokal) dan cache dashboard agar info akun langsung ter-update",
-    "Mengaktifkan login pr.social otomatis saat menekan tombol Perbarui Info di Dashboard bila akun belum memiliki sesi aktif, sehingga tidak perlu menyalakan bot lebih dulu untuk melihat info akun & koneksi Instagram"
+    "Memperbaiki sesi browser lokal (CDP 9221) yang terputus di tengah jalan karena idle timer tidak di-refresh saat bot aktif, serta menambah auto-recovery bila koneksi CDP terputus",
+    "Memperbaiki worker surfing agar menangani status `restricted`/`off`/`elsewhere` huruf kecil dengan rapi dan otomatis me-restart worker surfing saat cookie atau konfigurasi akun diperbarui",
+    "Menambahkan paket `wget` ke dalam image Docker agar healthcheck container berjalan normal (`healthy`)"
   ],
   "announcement": {
     "id": "info-welcome-2026-11-28",
