@@ -1,11 +1,10 @@
 {
-  "version": "1.7.0",
+  "version": "1.7.1",
   "releasedAt": "2026-12-08",
   "image": "ghcr.io/fzrilsh/pr-automation:latest",
   "notes": [
-    "Konfigurasi proxy browser lokal (`LOCAL_PROXY` global & `local.proxy` per akun) termasuk dukungan penuh proxy lokal/Tor (`socks5h://`, `socks5://`, `socks4://`, `http://`, `https://`), pencegahan kebocoran DNS, bridge autentikasi lokal, serta uji koneksi proxy & exit IP / status Tor langsung dari dashboard",
-    "Antrean browser lokal `concurrency = 1` berbasis FIFO dengan *lazy handoff* (slot dilepas saat jeda antar-task & unfollow) serta flag Chromium hemat RAM & disk I/O agar aman di VPS RAM terbatas",
-    "Perbaikan tampilan halaman Dompet (Wallet) untuk menangani objek `withdraw.problem`, catatan alamat `refused`/`review`, baris riwayat `op`, dan alasan `payout.why` secara rapi"
+    "Mengaktifkan kembali mekanisme claim-and-hold (`PLATFORM_TIMEOUT_SEC`) untuk browser lokal tanpa memblokir antrean browser akun lain (task di-claim terlebih dahulu, jeda hold berjalan di luar antrean slot browser, baru masuk antrean browser saat token siap)",
+    "Memperbaiki pesan log `Follow ditunda` agar menampilkan kebutuhan token sesuai `TOKEN_COST_FOLLOW` (bukan hardcoded `1 token`)"
   ],
   "announcement": {
     "id": "info-welcome-2026-11-28",
