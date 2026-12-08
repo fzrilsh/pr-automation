@@ -1,11 +1,11 @@
 {
-  "version": "1.6.3",
-  "releasedAt": "2026-12-01",
+  "version": "1.7.0",
+  "releasedAt": "2026-12-08",
   "image": "ghcr.io/fzrilsh/pr-automation:latest",
   "notes": [
-    "Menangani gangguan server `pr.social` (`HTTP 5xx` / `Server error`) saat fetch maupun start task dengan jeda backoff otomatis (30 detik hingga 10 menit), menutup browser sementara, serta menampilkan pesan log yang jelas bahwa error berasal dari server `pr.social`",
-    "Mencegah daftar task ditandai `Attempted` saat gagal claim akibat gangguan server `pr.social` (yang sebelumnya memicu log palsu `Antrean kosong`) dan tidak memanaskan browser sebelum `/start` berhasil saat sedang pemulihan",
-    "Menyesuaikan `POST /api/tasks/:id/start` agar mengirim payload JSON `{}` sesuai frontend `pr.social`"
+    "Konfigurasi proxy browser lokal (`LOCAL_PROXY` global & `local.proxy` per akun) termasuk dukungan penuh proxy lokal/Tor (`socks5h://`, `socks5://`, `socks4://`, `http://`, `https://`), pencegahan kebocoran DNS, bridge autentikasi lokal, serta uji koneksi proxy & exit IP / status Tor langsung dari dashboard",
+    "Antrean browser lokal `concurrency = 1` berbasis FIFO dengan *lazy handoff* (slot dilepas saat jeda antar-task & unfollow) serta flag Chromium hemat RAM & disk I/O agar aman di VPS RAM terbatas",
+    "Perbaikan tampilan halaman Dompet (Wallet) untuk menangani objek `withdraw.problem`, catatan alamat `refused`/`review`, baris riwayat `op`, dan alasan `payout.why` secara rapi"
   ],
   "announcement": {
     "id": "info-welcome-2026-11-28",
