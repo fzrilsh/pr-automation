@@ -1,8 +1,43 @@
-# pr-automation
+<div align="center">
 
-Bot automasi **follow** dan **like** Instagram melalui **PR.SOCIAL Official Worker API v1** dengan dashboard web modern, Setup Wizard 4 langkah, database **SQLite lokal (WAL mode)** atau opsi **Upstash Redis**, manajemen multi-akun IG hingga 500 akun per API key, **Auto-Rotate API Key**, **Tambah/Ubah Alamat Dompet**, **Proxy Pool**, **Jadwal Tidur Harian Acak (4-6 jam)**, dan **Backup Database SQLite**.
+<h1>PR AUTOMATION</h1>
 
-> **Distribusi Resmi:** Aplikasi ini hanya didistribusikan secara resmi dalam bentuk **container image** melalui GitHub Container Registry (`ghcr.io/fzrilsh/pr-automation:latest`) beserta buku manual PDF resmi pada repositori ini.
+<p>
+  <strong>Instagram Fleet Automation Engine berbasis PR.SOCIAL Official Worker API v1</strong><br />
+  Dilengkapi dashboard web modern, Setup Wizard 4 langkah, SQLite WAL / Upstash Redis,<br />
+  Auto-Rotate API Key, Proxy Pool, dan built-in Chromium Live View.
+</p>
+
+<p>
+  <a href="./version.json"><img src="https://img.shields.io/badge/version-v2.0.0-FF6B3D?style=flat-square&labelColor=15161B" alt="Version v2.0.0" /></a>
+  <a href="https://github.com/fzrilsh/pr-automation/pkgs/container/pr-automation"><img src="https://img.shields.io/badge/ghcr.io-amd64%20%7C%20arm64-4F6BF6?style=flat-square&labelColor=15161B" alt="GHCR Multi-Arch linux/amd64 and linux/arm64" /></a>
+  <a href="#ringkasan-arsitektur-v2"><img src="https://img.shields.io/badge/worker%20api-PR.SOCIAL%20v1-FF6B3D?style=flat-square&labelColor=15161B" alt="PR.SOCIAL Worker API v1" /></a>
+  <a href="#backup-dan-migrasi-sqlite"><img src="https://img.shields.io/badge/storage-SQLite%20WAL%20%7C%20Upstash-22C55E?style=flat-square&labelColor=15161B" alt="Storage SQLite WAL or Upstash Redis" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-4F6BF6?style=flat-square&labelColor=15161B" alt="MIT License" /></a>
+</p>
+
+<p>
+  <a href="#quickstart-dengan-docker">Quickstart</a>
+  &nbsp;&middot;&nbsp;
+  <a href="./docs/User_Manual_PR_Automation.pdf">Buku Manual PDF</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#ringkasan-arsitektur-v2">Arsitektur v2</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#integrasi-monitoring-eksternal">Monitoring API</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#panduan-setup-dengan-bantuan-ai">Setup via AI</a>
+</p>
+
+<br />
+
+<img src="./docs/thumbnail.webp" alt="PR Automation v2 Dashboard & Mobile Fleet Showcase" width="100%" />
+
+</div>
+
+<br />
+
+> [!NOTE]
+> **Distribusi Resmi:** Aplikasi ini hanya didistribusikan secara resmi dalam bentuk **container image** melalui GitHub Container Registry (`ghcr.io/fzrilsh/pr-automation:latest` dan `:v2.0.0`) beserta buku manual PDF resmi pada repositori ini.
 
 ---
 
@@ -24,20 +59,22 @@ Bot automasi **follow** dan **like** Instagram melalui **PR.SOCIAL Official Work
 
 ## Ringkasan Arsitektur v2
 
-- **Official Worker API v1 (`https://api.pr.social/api/v1`):** mendukung hingga 500 akun Instagram di bawah 1 API key (`prsa_...`) untuk sinkronisasi akun, konfirmasi akun, pengecekan limit live, serta eksekusi tugas Follow dan Like.
-- **1 Akun Induk PR.SOCIAL (Cookie-First & Opt-In Auto-Login):** digunakan secara global untuk Dashboard saldo, Dompet, Surfing 24 jam, dan Create/Rotate API key. Default memakai kebijakan **Cookie-First** (`PR_MASTER_AUTO_LOGIN="0"`). Auto-login email dan password hanya berjalan bila diaktifkan eksplisit. Guard JWT memeriksa `PR_MASTER_USER_ID` dan menampilkan peringatan bila cookie `kd` berisi lebih dari 1 ID.
-- **Mode API Key Saja (`api_only`):** Anda tetap bisa menjalankan bot hanya dengan token `prsa_...` tanpa menempelkan cookie Akun Induk (saldo ditampilkan sebagai estimasi lokal).
-- **Auto-Rotate API Key & Penanganan `key_exists`:** rotasi otomatis terjadwal (default 3 hari, rentang 1-30 hari) dan hot-swap langsung ke seluruh worker aktif. Jika API key sudah pernah dibuat (`key_exists`), Anda dapat memilih **Rotate & Ambil Key Baru** atau **Tempel Key Manual**.
-- **Tambah/Ubah Alamat Dompet:** kelola alamat penarikan PR.SOCIAL langsung dari halaman `/wallet` (`POST /api/wallet/addresses`), lengkap dengan informasi status `SOFTWARE_HOLD` dan `SOFTWARE_RETURN_NEEDED`.
-- **Dual-Backend Penyimpanan:** SQLite lokal pure Go (`data/pr-automation.db`, WAL mode, `0600`) sebagai default, atau Upstash Redis (`MGET` batching + cache 15 detik) untuk hosting cloud. Migrasi non-destruktif `legacy_import_v1` mempertahankan file JSON lama sebagai backup.
-- **Browser Pool & Fleet Worker:** `FleetRunner` in-process goroutine pool, Local Chromium Pool (`LOCAL_MAX_CONCURRENT`, Burst Turn Batching `3 task / 90s`), shared `KERNEL_API_KEY` dan opsi External CDP, Sticky Deterministic Profile, Proxy Pool sticky least-loaded, pure Live View untuk login IG, Heavy Media Blocking khusus mode headless, Auto-Prune cache profil saat stop, Staggered Start (`2-5s`), Global API Rate-Limiter, dan Jadwal Tidur Harian Acak (`4-6` jam).
-- **Auto-Unfollow Dihapus:** fitur Auto-Unfollow dihapus penuh demi keamanan API key dan saldo beku (`frozen`).
+| Pilar | Kemampuan Utama |
+| :--- | :--- |
+| **Official Worker API v1** | Terhubung ke `https://api.pr.social/api/v1` dan mendukung hingga **500 akun Instagram** di bawah 1 API key (`prsa_...`) untuk sinkronisasi akun, konfirmasi akun, limit live, serta tugas Follow dan Like. |
+| **1 Akun Induk (Cookie-First)** | Digunakan secara global untuk Dashboard saldo, Dompet, Surfing 24 jam, dan Create/Rotate API key. Default memakai kebijakan **Cookie-First** (`PR_MASTER_AUTO_LOGIN="0"`). Auto-login email dan password hanya aktif bila diizinkan eksplisit. Guard JWT mengunci `PR_MASTER_USER_ID` dan memberi peringatan jika cookie `kd` memuat lebih dari 1 ID. |
+| **Mode API Key Saja (`api_only`)** | Bot tetap bisa berjalan penuh hanya dengan token `prsa_...` tanpa menempelkan cookie Akun Induk. Saldo ditampilkan sebagai estimasi lokal dari riwayat tugas. |
+| **Auto-Rotate API Key** | Rotasi terjadwal otomatis (default 3 hari, rentang 1-30 hari) dengan hot-swap langsung ke seluruh worker aktif. Saat API key sudah ada (`key_exists`), tersedia pilihan **Rotate & Ambil Key Baru** atau **Tempel Key Manual**. |
+| **Kelola Alamat Dompet** | Tambah dan perbarui alamat penarikan PR.SOCIAL langsung dari halaman `/wallet` (`POST /api/wallet/addresses`), lengkap dengan status `SOFTWARE_HOLD` dan `SOFTWARE_RETURN_NEEDED`. |
+| **Dual-Backend Penyimpanan** | **SQLite lokal** pure Go (`data/pr-automation.db`, WAL mode, permission `0600`) sebagai default, atau **Upstash Redis** (`MGET` batching + cache 15 detik) untuk cloud. Migrasi non-destruktif `legacy_import_v1` menjaga file JSON lama tetap aman sebagai cadangan. |
+| **Browser Pool & Fleet Worker** | `FleetRunner` in-process goroutine pool, Local Chromium Pool (`LOCAL_MAX_CONCURRENT`, Burst Turn Batching `3 task / 90s`), shared `KERNEL_API_KEY` dan opsi External CDP, Sticky Deterministic Profile, Proxy Pool sticky least-loaded, Live View untuk login IG, Heavy Media Blocking khusus headless, Auto-Prune cache profil, Staggered Start (`2-5s`), Global API Rate-Limiter, dan Jadwal Tidur Harian Acak (`4-6` jam). |
+| **Keamanan Akun** | Fitur **Auto-Unfollow dihapus penuh** demi keamanan API key dan mencegah saldo beku (`frozen`). |
 
 ---
 
 ## Buku Manual
 
-Panduan lengkap instalasi dan konfigurasi tersedia pada:
+Panduan instalasi dan konfigurasi lengkap tersedia pada file PDF resmi:
 
 - **Unduh Buku Manual:** [`docs/User_Manual_PR_Automation.pdf`](./docs/User_Manual_PR_Automation.pdf)
 
@@ -90,7 +127,7 @@ Setelah container aktif, buka **`http://localhost:8080/login`** untuk membuat pa
 
 > [!IMPORTANT]
 > - Selalu mount **folder** `/app/data`, `/app/logs`, dan `/app/profiles` (jangan mount file tunggal) agar database SQLite WAL (`data/pr-automation.db`), log (`data/logs.jsonl`), dan profil browser tetap aman saat update image.
-> - Siapkan `--shm-size=1g` (atau minimal `512m`) saat memakai Browser Lokal. Perkirakan kebutuhan sekitar **350 MB RAM per slot** `LOCAL_MAX_CONCURRENT`.
+> - Siapkan `--shm-size=1g` (atau minimal `512m`) saat memakai Browser Lokal. Perkirakan kebutuhan sekitar **350 MB RAM per slot** `LOCAL_MAX_CONCURRENT`. Untuk VPS dengan RAM terbatas (1-2 GB), gunakan `LOCAL_MAX_CONCURRENT=1`.
 
 ---
 
@@ -101,12 +138,13 @@ Setelah container aktif, buka **`http://localhost:8080/login`** untuk membuat pa
 | **Default Port** | `8080` (ubah lewat `PORT` atau `WEB_PORT`) |
 | **Endpoint Healthcheck** | `GET /healthz` |
 | **Estimasi RAM Browser Lokal** | ~350 MB per slot Chromium (`LOCAL_MAX_CONCURRENT`, default `2`, rentang `1-10`) |
+| **Tag Image Resmi** | `ghcr.io/fzrilsh/pr-automation:latest` dan `ghcr.io/fzrilsh/pr-automation:v2.0.0` |
 
 ---
 
 ## Backup dan Migrasi SQLite
 
-Anda dapat mengunduh snapshot database SQLite yang konsisten kapan saja (termasuk saat bot aktif) melalui endpoint:
+Anda dapat mengunduh snapshot database SQLite yang konsisten kapan saja (termasuk saat bot aktif) melalui endpoint backup:
 
 ```bash
 curl -fsS -H "Cookie: prbot_sid=<SESSION_COOKIE>" \
@@ -114,7 +152,7 @@ curl -fsS -H "Cookie: prbot_sid=<SESSION_COOKIE>" \
   http://localhost:8080/api/backup/db
 ```
 
-Untuk pindah VPS, cukup hentikan container lama, salin folder `data/` dan `profiles/` ke VPS baru, lalu jalankan container dengan mount volume yang sama.
+Untuk pindah VPS (atau migrasi dari setup lokal macOS ke server Linux Docker), salin file `pr-automation.db` hasil backup ke folder `data/` di server tujuan (`chmod 600`). Folder `profiles/` hanya portabel antar host dengan OS yang sama (Linux Docker ke Linux Docker); untuk migrasi lintas OS, login ulang akun IG melalui Live View di server tujuan.
 
 ---
 
@@ -128,15 +166,18 @@ curl -fsS -H "X-Monitor-Token: <MONITOR_API_TOKEN>" \
 ```
 
 Kode alert yang dilaporkan di array `alerts[]`:
-- `master_cookie_expired` (warning)
-- `master_kd_multi_account` (warning)
-- `key_rotate_failed` (warning)
-- `software_return_needed` (warning)
-- `ig_logged_out` (critical)
-- `ig_challenge` (critical)
-- `ig_check_failed` (warning)
-- `proxy_unhealthy` (warning)
-- `bot_stopped_unexpectedly` (warning; tidak dipicu saat `fleet.status = "sleeping"`)
+
+| Kode Alert | Level | Keterangan |
+| :--- | :---: | :--- |
+| `master_cookie_expired` | warning | Cookie Akun Induk kedaluwarsa atau belum valid. |
+| `master_kd_multi_account` | warning | Cookie `kd` memuat lebih dari 1 ID akun PR.SOCIAL. |
+| `key_rotate_failed` | warning | Rotasi otomatis API key terakhir gagal. |
+| `software_return_needed` | warning | Terdapat penahanan/pengembalian saldo pada dompet PR.SOCIAL. |
+| `ig_logged_out` | critical | Salah satu akun Instagram keluar dari sesi browser. |
+| `ig_challenge` | critical | Salah satu akun Instagram terkena checkpoint/challenge. |
+| `ig_check_failed` | warning | Pemeriksaan status akun Instagram gagal. |
+| `proxy_unhealthy` | warning | Salah satu proxy dalam Proxy Pool tidak sehat. |
+| `bot_stopped_unexpectedly` | warning | Fleet berhenti di luar jadwal tidur (tidak dipicu saat `fleet.status = "sleeping"`). |
 
 Endpoint kompatibel v1 tetap aktif: `POST /api/login`, `GET /api/status`, `GET /api/insights`, `GET /api/version`, `GET /api/logs`, `POST /api/bot/{start|stop|restart}`, dan `POST /api/surf/{start|stop|restart}`.
 
@@ -232,4 +273,8 @@ Penggunaan aplikasi ini sepenuhnya atas keputusan dan tanggung jawab Anda sendir
 
 ## Lisensi
 
-Dirilis di bawah lisensi [MIT](./LICENSE) · Author: **Fazril**
+<div align="center">
+
+Dirilis di bawah lisensi [MIT](./LICENSE) &middot; Author: **Fazril**
+
+</div>
