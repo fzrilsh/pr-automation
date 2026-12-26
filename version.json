@@ -1,10 +1,13 @@
 {
-  "version": "1.7.1",
-  "releasedAt": "2026-12-08",
+  "version": "2.0.0",
+  "releasedAt": "2026-12-26",
   "image": "ghcr.io/fzrilsh/pr-automation:latest",
   "notes": [
-    "Mengaktifkan kembali mekanisme claim-and-hold (`PLATFORM_TIMEOUT_SEC`) untuk browser lokal tanpa memblokir antrean browser akun lain (task di-claim terlebih dahulu, jeda hold berjalan di luar antrean slot browser, baru masuk antrean browser saat token siap)",
-    "Memperbaiki pesan log `Follow ditunda` agar menampilkan kebutuhan token sesuai `TOKEN_COST_FOLLOW` (bukan hardcoded `1 token`)"
+    "Migrasi ke PR.SOCIAL Official Worker API v1 untuk hingga 500 akun IG per API key dengan 1 Akun Induk PR.SOCIAL global (Cookie-First & Guard JWT) serta mode alternatif API Key Saja",
+    "Auto-Rotate API Key terjadwal (default 3 hari, 1-30 hari) dengan penanganan key_exists, serta fitur Tambah/Ubah Alamat Dompet langsung di halaman /wallet",
+    "Dual-backend database SQLite lokal (WAL mode, backup VACUUM INTO) dan opsi Upstash Redis (MGET batching), plus auto-migrasi non-destruktif dari JSON v1",
+    "Arsitektur FleetRunner in-process goroutine pool, Local Chromium Pool (Burst Turn Batching), Proxy Pool sticky, Bulk Import IG, Jadwal Tidur Harian Acak 4-6 jam, dan endpoint monitoring read-only GET /api/monitoring/summary",
+    "Redesign UI/UX Dark & Light mode low-glare sesuai DESIGN.md, serta penghapusan penuh fitur Auto-Unfollow demi keamanan API key"
   ],
   "announcement": {
     "id": "info-welcome-2026-11-28",
