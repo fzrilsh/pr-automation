@@ -9,7 +9,7 @@
 </p>
 
 <p>
-  <a href="./version.json"><img src="https://img.shields.io/badge/version-v2.0.0-FF6B3D?style=flat-square&labelColor=15161B" alt="Version v2.0.0" /></a>
+  <a href="./version.json"><img src="https://img.shields.io/badge/version-v2.1.0-FF6B3D?style=flat-square&labelColor=15161B" alt="Version v2.1.0" /></a>
   <a href="https://github.com/fzrilsh/pr-automation/pkgs/container/pr-automation"><img src="https://img.shields.io/badge/ghcr.io-amd64%20%7C%20arm64-4F6BF6?style=flat-square&labelColor=15161B" alt="GHCR multi-arch linux/amd64 and linux/arm64" /></a>
   <a href="#architecture"><img src="https://img.shields.io/badge/worker%20api-PR.SOCIAL%20v1-FF6B3D?style=flat-square&labelColor=15161B" alt="PR.SOCIAL Worker API v1" /></a>
   <a href="#backup-and-migration"><img src="https://img.shields.io/badge/storage-SQLite%20WAL%20%7C%20Upstash-22C55E?style=flat-square&labelColor=15161B" alt="Storage SQLite WAL or Upstash Redis" /></a>
@@ -39,7 +39,7 @@
 <br />
 
 > [!NOTE]
-> **Official Distribution:** This application is distributed exclusively as a multi-arch container image on GitHub Container Registry (`ghcr.io/fzrilsh/pr-automation:latest` and `:v2.0.0`), paired with the PDF user manual in this repository.
+> **Official Distribution:** This application is distributed exclusively as a multi-arch container image on GitHub Container Registry (`ghcr.io/fzrilsh/pr-automation:latest` and `:v2.1.0`), paired with the PDF user manual in this repository.
 
 ---
 
@@ -63,7 +63,9 @@
 
 | Component | Capabilities |
 | :--- | :--- |
-| **Official Worker API v1** | Connects to `https://api.pr.social/api/v1` and manages up to 500 Instagram accounts under one `prsa_...` key for account sync, confirmation, live limits, and Follow/Like execution. |
+| **Official Worker API v1 (Developer Fleet)** | Connects to `https://api.pr.social/api/v1` and manages up to 500 Instagram accounts under one `prsa_...` key for account sync, confirmation, live limits, and Follow/Like execution. |
+| **Hybrid 1-Slot IG Web Cabinet** | Runs one PR.SOCIAL Web Cabinet Instagram slot alongside the Developer Fleet using an isolated `cabinet-ig` profile on the shared FIFO Chromium Pool. Enforces a 24-hour maturity gate (`waiting_24h`), anti-conflict checks against Developer accounts, and zero-tolerance `free-unlink` (`$0`) on first `action_block`, `challenge`, or `suspended` redirect while preserving the browser profile. |
+| **Auto-Withdraw USDT BEP20** | Opt-in scheduler polling `GET /api/cabinet/wallet` every `10` minutes with 8 mandatory wallet guards (threshold default `$0.50`). Pauses only the Cabinet slot (`paused_wd`) during automatic or manual withdrawals while the Developer Fleet and 24/7 surfing keep running, then resumes on `paid` or alerts on `rejected`. |
 | **Cookie-First Master Account** | A single global PR.SOCIAL session powers dashboard balances, wallet operations, 24/7 surfing, and API key creation or rotation. Defaults to Cookie-First (`PR_MASTER_AUTO_LOGIN="0"`), locks `PR_MASTER_USER_ID` via a JWT guard, and warns when `kd` contains multiple account IDs (with a per-signature override that resets if a new ID appears). |
 | **API-Key-Only Mode (`api_only`)** | Runs the Instagram fleet using only a `prsa_...` key without linking Master Account cookies. Balances are estimated from local order history. |
 | **Scheduled API Key Rotation** | Automatically rotates `prsa_...` keys every 1 to 30 days (default `3`) with atomic in-memory hot-swap so active workers continue without restarting. Handles `key_exists` explicitly with Rotate or Manual Key options. |
@@ -163,7 +165,7 @@ Operational settings (API keys, Proxy Pool, rate limits, sleep windows, and surf
 | `UPSTASH_REDIS_REST_TOKEN` | Empty | Required when `STORAGE_BACKEND=upstash`. |
 | `TZ` | System default | Container timezone (for example `UTC` or `Asia/Jakarta`). |
 | Healthcheck endpoint | `GET /healthz` | Returns HTTP `200` with JSON status and active version. |
-| Official image tags | `latest`, `v2.0.0` | Multi-arch manifests for `linux/amd64` and `linux/arm64`. |
+| Official image tags | `latest`, `v2.1.0` | Multi-arch manifests for `linux/amd64` and `linux/arm64`. |
 
 ---
 
@@ -199,7 +201,11 @@ Alert codes returned in `alerts[]`:
 | `master_cookie_expired` | `warning` | Master Account cookies are missing or no longer valid outside `api_only` mode. |
 | `master_kd_multi_account` | `warning` | The `kd` cookie lists more than one PR.SOCIAL account ID (can be temporarily overridden until the ID set changes). |
 | `key_rotate_failed` | `warning` | The latest automatic API key rotation returned an error. |
-| `software_return_needed` | `warning` | One or more accounts require action in the PR.SOCIAL Developer Area. |
+| `cabinet_auto_unlinked` | `warning` | The Web Cabinet Instagram slot was unlinked automatically via `free-unlink` (`$0`) after a trigger event. |
+| `cabinet_unlink_blocked` | `critical` | A Web Cabinet trigger fired, but `free-unlink` failed or was not ready. Review the account on PR.SOCIAL. |
+| `auto_withdraw_failed` | `warning` | An Auto-Withdraw request or check failed outside `SOFTWARE_CHECKING` and entered backoff. |
+| `auto_withdraw_rejected` | `critical` | The latest payout was rejected by PR.SOCIAL; Cabinet and Auto-Withdraw are paused pending review. |
+| `software_return_needed` | `critical` | PR.SOCIAL requested an account return (`SOFTWARE_RETURN_NEEDED`) in the Developer Area; Auto-Withdraw is paused. |
 | `ig_logged_out` | `critical` | An Instagram worker stopped with a `logged_out` browser session. |
 | `ig_challenge` | `critical` | An Instagram worker stopped at a verification or checkpoint prompt. |
 | `ig_check_failed` | `warning` | An Instagram account failed PR.SOCIAL quality checks. |

@@ -1,13 +1,14 @@
 {
-  "version": "2.0.0",
-  "releasedAt": "2026-12-26",
+  "version": "2.1.0",
+  "releasedAt": "2026-12-27",
   "image": "ghcr.io/fzrilsh/pr-automation:latest",
   "notes": [
-    "Migrasi ke PR.SOCIAL Official Worker API v1 untuk hingga 500 akun IG per API key dengan 1 Akun Induk PR.SOCIAL global (Cookie-First & Guard JWT) serta mode alternatif API Key Saja",
-    "Auto-Rotate API Key terjadwal (default 3 hari, 1-30 hari) dengan penanganan key_exists, serta fitur Tambah/Ubah Alamat Dompet langsung di halaman /wallet",
-    "Dual-backend database SQLite lokal (WAL mode, backup VACUUM INTO) dan opsi Upstash Redis (MGET batching), plus auto-migrasi non-destruktif dari JSON v1",
-    "Arsitektur FleetRunner in-process goroutine pool, Local Chromium Pool (Burst Turn Batching), Proxy Pool sticky, Bulk Import IG, Jadwal Tidur Harian Acak 4-6 jam, dan endpoint monitoring read-only GET /api/monitoring/summary",
-    "Redesign UI/UX Dark & Light mode low-glare sesuai DESIGN.md, serta penghapusan penuh fitur Auto-Unfollow demi keamanan API key"
+    "Hybrid 1-Slot IG Web Cabinet (CabinetRunner) berdampingan dengan Fleet Developer pada antrean FIFO Chromium Pool, dengan Kunci Masa Tunggu 24 Jam (waiting_24h) dan anti-bentrok username terhadap ig_accounts",
+    "Auto-Unlink Gratis (free-unlink) zero-tolerance khusus slot Cabinet saat action_block (1x), challenge, atau redirect suspended (profil cabinet-ig tetap disimpan; logged_out biasa hanya menghentikan worker tanpa unlink)",
+    "Auto-Withdraw USDT BEP20 opt-in tiap 10 menit dengan 8 guard wallet wajib serta koordinasi paused_wd khusus Cabinet saat WD otomatis maupun manual (Fleet Developer dan Surfing 24 Jam tetap berjalan)",
+    "Penyegaran Dashboard (Primary/Secondary, Review Web, blok Akun IG Cabinet, kartu Auto-Withdraw USDT BEP20, InfoTip interaktif) dan penyelarasan terminologi UI Developer",
+    "Payload cabinet dan autoWithdraw baru beserta kode alert cabinet_auto_unlinked, cabinet_unlink_blocked, auto_withdraw_failed, auto_withdraw_rejected, dan software_return_needed pada GET /api/monitoring/summary",
+    "Override peringatan kd.ids > 1 (PR_KD_OVERRIDE_IDS), manajemen MONITOR_API_TOKEN terpadu di /settings, Shared Dead-Target Cache 6 jam, dan perbaikan stabilitas login serta sinkronisasi akun"
   ],
   "announcement": {
     "id": "info-welcome-2026-11-28",
