@@ -62,12 +62,12 @@
 | Pilar | Kemampuan Utama |
 | :--- | :--- |
 | **Official Worker API v1** | Terhubung ke `https://api.pr.social/api/v1` dan mendukung hingga **500 akun Instagram** di bawah 1 API key (`prsa_...`) untuk sinkronisasi akun, konfirmasi akun, limit live, serta tugas Follow dan Like. |
-| **1 Akun Induk (Cookie-First)** | Digunakan secara global untuk Dashboard saldo, Dompet, Surfing 24 jam, dan Create/Rotate API key. Default memakai kebijakan **Cookie-First** (`PR_MASTER_AUTO_LOGIN="0"`). Auto-login email dan password hanya aktif bila diizinkan eksplisit. Guard JWT mengunci `PR_MASTER_USER_ID` dan memberi peringatan jika cookie `kd` memuat lebih dari 1 ID. |
+| **1 Akun Induk (Cookie-First)** | Digunakan secara global untuk Dashboard saldo, Dompet, Surfing 24 jam, dan Create/Rotate API key. Default memakai kebijakan **Cookie-First** (`PR_MASTER_AUTO_LOGIN="0"`). Auto-login email dan password hanya aktif bila diizinkan eksplisit. Guard JWT mengunci `PR_MASTER_USER_ID` dan memberi peringatan jika cookie `kd` memuat lebih dari 1 ID (tersedia tombol override yang reset otomatis bila ID baru muncul). |
 | **Mode API Key Saja (`api_only`)** | Bot tetap bisa berjalan penuh hanya dengan token `prsa_...` tanpa menempelkan cookie Akun Induk. Saldo ditampilkan sebagai estimasi lokal dari riwayat tugas. |
 | **Auto-Rotate API Key** | Rotasi terjadwal otomatis (default 3 hari, rentang 1-30 hari) dengan hot-swap langsung ke seluruh worker aktif. Saat API key sudah ada (`key_exists`), tersedia pilihan **Rotate & Ambil Key Baru** atau **Tempel Key Manual**. |
 | **Kelola Alamat Dompet** | Tambah dan perbarui alamat penarikan PR.SOCIAL langsung dari halaman `/wallet` (`POST /api/wallet/addresses`), lengkap dengan status `SOFTWARE_HOLD` dan `SOFTWARE_RETURN_NEEDED`. |
 | **Dual-Backend Penyimpanan** | **SQLite lokal** pure Go (`data/pr-automation.db`, WAL mode, permission `0600`) sebagai default, atau **Upstash Redis** (`MGET` batching + cache 15 detik) untuk cloud. Migrasi non-destruktif `legacy_import_v1` menjaga file JSON lama tetap aman sebagai cadangan. |
-| **Browser Pool & Fleet Worker** | `FleetRunner` in-process goroutine pool, Local Chromium Pool (`LOCAL_MAX_CONCURRENT`, Burst Turn Batching `3 task / 90s`), shared `KERNEL_API_KEY` dan opsi External CDP, Sticky Deterministic Profile, Proxy Pool sticky least-loaded, Live View untuk login IG, Heavy Media Blocking khusus headless, Auto-Prune cache profil, Staggered Start (`2-5s`), Global API Rate-Limiter, dan Jadwal Tidur Harian Acak (`4-6` jam). |
+| **Browser Pool & Fleet Worker** | `FleetRunner` in-process goroutine pool, Local Chromium Pool (`LOCAL_MAX_CONCURRENT`, Burst Turn Batching `3 task / 90s`), shared `KERNEL_API_KEY` dan opsi External CDP, Sticky Deterministic Profile (dengan User-Agent native browser host agar login IG tetap stabil), **Shared Dead-Target Cache** lintas akun untuk melewati target tidak tersedia tanpa membuka ulang browser, Proxy Pool sticky least-loaded, Live View untuk login IG, Heavy Media Blocking khusus headless, Auto-Prune cache profil, Staggered Start (`2-5s`), Global API Rate-Limiter, dan Jadwal Tidur Harian Acak (`4-6` jam). |
 | **Keamanan Akun** | Fitur **Auto-Unfollow dihapus penuh** demi keamanan API key dan mencegah saldo beku (`frozen`). |
 
 ---
@@ -158,7 +158,7 @@ Untuk pindah VPS (atau migrasi dari setup lokal macOS ke server Linux Docker), s
 
 ## Integrasi Monitoring Eksternal
 
-Tersedia endpoint read-only **`GET /api/monitoring/summary`** yang dapat diakses memakai cookie `prbot_sid` atau token khusus `MONITOR_API_TOKEN` (diatur pada halaman Pengaturan) lewat header `X-Monitor-Token: <MONITOR_API_TOKEN>` atau `Authorization: Bearer <MONITOR_API_TOKEN>`.
+Tersedia endpoint read-only **`GET /api/monitoring/summary`** yang dapat diakses memakai cookie `prbot_sid` atau token khusus `MONITOR_API_TOKEN` (buat, tampilkan, salin, atau rotasi langsung dari kartu **API Monitoring & Backup Database** di halaman Pengaturan) lewat header `X-Monitor-Token: <MONITOR_API_TOKEN>` atau `Authorization: Bearer <MONITOR_API_TOKEN>`.
 
 ```bash
 curl -fsS -H "X-Monitor-Token: <MONITOR_API_TOKEN>" \
@@ -170,7 +170,7 @@ Kode alert yang dilaporkan di array `alerts[]`:
 | Kode Alert | Level | Keterangan |
 | :--- | :---: | :--- |
 | `master_cookie_expired` | warning | Cookie Akun Induk kedaluwarsa atau belum valid. |
-| `master_kd_multi_account` | warning | Cookie `kd` memuat lebih dari 1 ID akun PR.SOCIAL. |
+| `master_kd_multi_account` | warning | Cookie `kd` memuat lebih dari 1 ID akun PR.SOCIAL (dapat di-override sementara hingga daftar ID berubah). |
 | `key_rotate_failed` | warning | Rotasi otomatis API key terakhir gagal. |
 | `software_return_needed` | warning | Terdapat penahanan/pengembalian saldo pada dompet PR.SOCIAL. |
 | `ig_logged_out` | critical | Salah satu akun Instagram keluar dari sesi browser. |
