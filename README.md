@@ -3,116 +3,99 @@
 <h1>PR AUTOMATION</h1>
 
 <p>
-  <strong>Instagram Fleet Automation Engine berbasis PR.SOCIAL Official Worker API v1</strong><br />
-  Dilengkapi dashboard web modern, Setup Wizard 4 langkah, SQLite WAL / Upstash Redis,<br />
-  Auto-Rotate API Key, Proxy Pool, dan built-in Chromium Live View.
+  <strong>Self-hosted Instagram fleet automation engine built on the PR.SOCIAL Official Worker API v1.</strong><br />
+  Distributed as a multi-arch container image with a web dashboard, SQLite WAL or Upstash Redis storage,<br />
+  Proxy Pool, and built-in Chromium Live View.
 </p>
 
 <p>
   <a href="./version.json"><img src="https://img.shields.io/badge/version-v2.0.0-FF6B3D?style=flat-square&labelColor=15161B" alt="Version v2.0.0" /></a>
-  <a href="https://github.com/fzrilsh/pr-automation/pkgs/container/pr-automation"><img src="https://img.shields.io/badge/ghcr.io-amd64%20%7C%20arm64-4F6BF6?style=flat-square&labelColor=15161B" alt="GHCR Multi-Arch linux/amd64 and linux/arm64" /></a>
-  <a href="#ringkasan-arsitektur-v2"><img src="https://img.shields.io/badge/worker%20api-PR.SOCIAL%20v1-FF6B3D?style=flat-square&labelColor=15161B" alt="PR.SOCIAL Worker API v1" /></a>
-  <a href="#backup-dan-migrasi-sqlite"><img src="https://img.shields.io/badge/storage-SQLite%20WAL%20%7C%20Upstash-22C55E?style=flat-square&labelColor=15161B" alt="Storage SQLite WAL or Upstash Redis" /></a>
+  <a href="https://github.com/fzrilsh/pr-automation/pkgs/container/pr-automation"><img src="https://img.shields.io/badge/ghcr.io-amd64%20%7C%20arm64-4F6BF6?style=flat-square&labelColor=15161B" alt="GHCR multi-arch linux/amd64 and linux/arm64" /></a>
+  <a href="#architecture"><img src="https://img.shields.io/badge/worker%20api-PR.SOCIAL%20v1-FF6B3D?style=flat-square&labelColor=15161B" alt="PR.SOCIAL Worker API v1" /></a>
+  <a href="#backup-and-migration"><img src="https://img.shields.io/badge/storage-SQLite%20WAL%20%7C%20Upstash-22C55E?style=flat-square&labelColor=15161B" alt="Storage SQLite WAL or Upstash Redis" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-4F6BF6?style=flat-square&labelColor=15161B" alt="MIT License" /></a>
 </p>
 
 <p>
-  <a href="#quickstart-dengan-docker">Quickstart</a>
+  <a href="#quick-start">Quick Start</a>
   &nbsp;&middot;&nbsp;
-  <a href="./docs/User_Manual_PR_Automation.pdf">Buku Manual PDF</a>
+  <a href="#architecture">Architecture</a>
   &nbsp;&middot;&nbsp;
-  <a href="#ringkasan-arsitektur-v2">Arsitektur v2</a>
+  <a href="#deployment-targets">Deployment</a>
   &nbsp;&middot;&nbsp;
-  <a href="#integrasi-monitoring-eksternal">Monitoring API</a>
+  <a href="#backup-and-migration">Backup &amp; Migration</a>
   &nbsp;&middot;&nbsp;
-  <a href="#panduan-setup-dengan-bantuan-ai">Setup via AI</a>
+  <a href="#monitoring-api">Monitoring API</a>
+  &nbsp;&middot;&nbsp;
+  <a href="./docs/User_Manual_PR_Automation.pdf">User Manual</a>
 </p>
 
 <br />
 
-<img src="./docs/thumbnail.webp" alt="PR Automation v2 Dashboard & Mobile Fleet Showcase" width="100%" />
+<img src="./docs/thumbnail.webp" alt="PR Automation v2 web dashboard and mobile fleet view" width="100%" />
 
 </div>
 
 <br />
 
 > [!NOTE]
-> **Distribusi Resmi:** Aplikasi ini hanya didistribusikan secara resmi dalam bentuk **container image** melalui GitHub Container Registry (`ghcr.io/fzrilsh/pr-automation:latest` dan `:v2.0.0`) beserta buku manual PDF resmi pada repositori ini.
+> **Official Distribution:** This application is distributed exclusively as a multi-arch container image on GitHub Container Registry (`ghcr.io/fzrilsh/pr-automation:latest` and `:v2.0.0`), paired with the PDF user manual in this repository.
 
 ---
 
-## Daftar Isi
+## Contents
 
-- [Ringkasan Arsitektur v2](#ringkasan-arsitektur-v2)
-- [Buku Manual](#buku-manual)
-- [Persyaratan Awal](#persyaratan-awal)
-- [Quickstart dengan Docker](#quickstart-dengan-docker)
-- [Konfigurasi Port, RAM, dan Healthcheck](#konfigurasi-port-ram-dan-healthcheck)
-- [Backup dan Migrasi SQLite](#backup-dan-migrasi-sqlite)
-- [Integrasi Monitoring Eksternal](#integrasi-monitoring-eksternal)
-- [Panduan Setup dengan Bantuan AI](#panduan-setup-dengan-bantuan-ai)
-- [Privasi dan Keamanan Data](#privasi-dan-keamanan-data)
-- [Syarat dan Ketentuan](#syarat-dan-ketentuan)
-- [Lisensi](#lisensi)
+- [Architecture](#architecture)
+- [Prerequisites](#prerequisites)
+- [Quick Start](#quick-start)
+- [Deployment Targets](#deployment-targets)
+- [Configuration](#configuration)
+- [Backup and Migration](#backup-and-migration)
+- [Monitoring API](#monitoring-api)
+- [Documentation and Updates](#documentation-and-updates)
+- [Security and Privacy](#security-and-privacy)
+- [Disclaimer](#disclaimer)
+- [License](#license)
 
 ---
 
-## Ringkasan Arsitektur v2
+## Architecture
 
-| Pilar | Kemampuan Utama |
+| Component | Capabilities |
 | :--- | :--- |
-| **Official Worker API v1** | Terhubung ke `https://api.pr.social/api/v1` dan mendukung hingga **500 akun Instagram** di bawah 1 API key (`prsa_...`) untuk sinkronisasi akun, konfirmasi akun, limit live, serta tugas Follow dan Like. |
-| **1 Akun Induk (Cookie-First)** | Digunakan secara global untuk Dashboard saldo, Dompet, Surfing 24 jam, dan Create/Rotate API key. Default memakai kebijakan **Cookie-First** (`PR_MASTER_AUTO_LOGIN="0"`). Auto-login email dan password hanya aktif bila diizinkan eksplisit. Guard JWT mengunci `PR_MASTER_USER_ID` dan memberi peringatan jika cookie `kd` memuat lebih dari 1 ID (tersedia tombol override yang reset otomatis bila ID baru muncul). |
-| **Mode API Key Saja (`api_only`)** | Bot tetap bisa berjalan penuh hanya dengan token `prsa_...` tanpa menempelkan cookie Akun Induk. Saldo ditampilkan sebagai estimasi lokal dari riwayat tugas. |
-| **Auto-Rotate API Key** | Rotasi terjadwal otomatis (default 3 hari, rentang 1-30 hari) dengan hot-swap langsung ke seluruh worker aktif. Saat API key sudah ada (`key_exists`), tersedia pilihan **Rotate & Ambil Key Baru** atau **Tempel Key Manual**. |
-| **Kelola Alamat Dompet** | Tambah dan perbarui alamat penarikan PR.SOCIAL langsung dari halaman `/wallet` (`POST /api/wallet/addresses`), lengkap dengan status `SOFTWARE_HOLD` dan `SOFTWARE_RETURN_NEEDED`. |
-| **Dual-Backend Penyimpanan** | **SQLite lokal** pure Go (`data/pr-automation.db`, WAL mode, permission `0600`) sebagai default, atau **Upstash Redis** (`MGET` batching + cache 15 detik) untuk cloud. Migrasi non-destruktif `legacy_import_v1` menjaga file JSON lama tetap aman sebagai cadangan. |
-| **Browser Pool & Fleet Worker** | `FleetRunner` in-process goroutine pool, Local Chromium Pool (`LOCAL_MAX_CONCURRENT`, Burst Turn Batching `3 task / 90s`), shared `KERNEL_API_KEY` dan opsi External CDP, Sticky Deterministic Profile (dengan User-Agent native browser host agar login IG tetap stabil), **Shared Dead-Target Cache** lintas akun untuk melewati target tidak tersedia tanpa membuka ulang browser, Proxy Pool sticky least-loaded, Live View untuk login IG, Heavy Media Blocking khusus headless, Auto-Prune cache profil, Staggered Start (`2-5s`), Global API Rate-Limiter, dan Jadwal Tidur Harian Acak (`4-6` jam). |
-| **Keamanan Akun** | Fitur **Auto-Unfollow dihapus penuh** demi keamanan API key dan mencegah saldo beku (`frozen`). |
+| **Official Worker API v1** | Connects to `https://api.pr.social/api/v1` and manages up to 500 Instagram accounts under one `prsa_...` key for account sync, confirmation, live limits, and Follow/Like execution. |
+| **Cookie-First Master Account** | A single global PR.SOCIAL session powers dashboard balances, wallet operations, 24/7 surfing, and API key creation or rotation. Defaults to Cookie-First (`PR_MASTER_AUTO_LOGIN="0"`), locks `PR_MASTER_USER_ID` via a JWT guard, and warns when `kd` contains multiple account IDs (with a per-signature override that resets if a new ID appears). |
+| **API-Key-Only Mode (`api_only`)** | Runs the Instagram fleet using only a `prsa_...` key without linking Master Account cookies. Balances are estimated from local order history. |
+| **Scheduled API Key Rotation** | Automatically rotates `prsa_...` keys every 1 to 30 days (default `3`) with atomic in-memory hot-swap so active workers continue without restarting. Handles `key_exists` explicitly with Rotate or Manual Key options. |
+| **Wallet Management** | Add or update PR.SOCIAL withdrawal addresses from `/wallet` (`POST /api/wallet/addresses`), with status visibility for `SOFTWARE_HOLD` and `SOFTWARE_RETURN_NEEDED`. |
+| **Dual Storage Backend** | Defaults to embedded pure-Go SQLite (`data/pr-automation.db`, WAL mode, `0600` permissions), or Upstash Redis (`MGET` batching and 15s cache) for ephemeral cloud environments. Non-destructive `legacy_import_v1` migration preserves legacy v1 JSON files. |
+| **Browser Pool & Fleet Engine** | In-process `FleetRunner` goroutine pool, Local Chromium Pool (`LOCAL_MAX_CONCURRENT`, Burst Turn Batching at 3 tasks / 90s), optional shared `KERNEL_API_KEY` or External CDP, deterministic sticky profiles with the host browser's native User-Agent, 6-hour Shared Dead-Target Cache across accounts, sticky least-loaded Proxy Pool, noVNC Live View for interactive Instagram login, headless heavy-media blocking, profile cache auto-pruning, staggered start (`2-5s`), global API rate limiting, and randomized daily sleep windows (`4-6` hours). |
+| **Account Safety** | Auto-Unfollow is removed entirely to comply with Official API rules (*"Keep the like and the follow"*) and prevent frozen balances or revoked keys. |
 
 ---
 
-## Buku Manual
+## Prerequisites
 
-Panduan instalasi dan konfigurasi lengkap tersedia pada file PDF resmi:
-
-- **Unduh Buku Manual:** [`docs/User_Manual_PR_Automation.pdf`](./docs/User_Manual_PR_Automation.pdf)
-
-| Bab | Topik | Ringkasan Isi |
-| :---: | :--- | :--- |
-| **1** | **Yang Harus Disiapkan** | Akun `pr.social`, pilihan **Browser Lokal** atau **Kernel.sh**, syarat akun Instagram, **Crypto Wallet**, dan penyimpanan SQLite / Upstash. |
-| **2** | **Persiapan Akun & Browser** | Daftar `pr.social`, opsional API Key Kernel.sh, dan 4 syarat akun Instagram. |
-| **3** | **Setup Awal di Web** | Membuat password di `/login` lalu menyelesaikan Wizard 4 langkah (`/onboarding`). |
-| **4** | **Pasang di Hosting Cloud Gratis** | Deployment gratis + Upstash Redis & layanan uptime eksternal agar aktif 24 jam. |
-| **5** | **Pasang di Laptop / PC** | Menjalankan bot lewat Docker Desktop dengan volume persisten `data/`, `logs/`, dan `profiles/`. |
-| **6** | **Pasang di HP Android** | Instalasi menggunakan Termux + `udocker` pada HP 64-bit (rekomendasi mode Kernel.sh). |
-| **7** | **Pasang di VPS** | Menarik image GHCR serta mount volume `/app/data`, `/app/logs`, dan `/app/profiles`. |
-| **8** | **Tanya Jawab & Solusi Masalah** | Penanganan kendala onboarding, sesi Instagram/Live View, SQLite, HP 32-bit, dan PRoot. |
-| **9** | **Menu Pengaturan di Web** | Penjelasan opsi Pengaturan v2, API Key, Browser Pool, Jadwal Tidur Acak, dan Monitoring. |
-| **10** | **Update Image ke `latest`** | Cara memperbarui container image tanpa kehilangan data. |
-
----
-
-## Persyaratan Awal
-
-| Komponen | Keterangan |
+| Requirement | Details |
 | :--- | :--- |
-| **Akun pr.social** | Daftar gratis di [`https://pr.social`](https://pr.social). Siapkan cookie Akun Induk (atau API key `prsa_...` untuk mode `api_only`). |
-| **Pilihan Browser** | **Browser Lokal** (terintegrasi di container, sekitar 350 MB RAM per slot Chromium), **Kernel.sh** (1 shared API key opsional), atau **External CDP**. |
-| **Akun Instagram** | Publik (tidak dikunci), memiliki foto profil, minimal 5 postingan, dan username tanpa 5 angka berurutan. |
-| **Crypto Wallet** | Wajib untuk withdraw saldo dari `pr.social`. |
-| **Perangkat / Hosting** | Hosting cloud, VPS, Laptop/PC (Docker), atau HP Android 64-bit (Termux F-Droid + `udocker`). |
+| **Container runtime** | Docker, Podman, or `udocker` on a 64-bit `amd64` or `arm64` host. |
+| **PR.SOCIAL account** | An account at [pr.social](https://pr.social), with either Master Account session cookies or a `prsa_...` Worker API key for `api_only` mode. |
+| **Browser backend** | Built-in Local Chromium (budget ~350 MB RAM per concurrent slot), a shared Kernel.sh API key, or an External CDP endpoint. |
+| **Instagram accounts** | Public profiles with a profile photo, at least 5 posts, and usernames without 5 consecutive digits. |
+| **Crypto wallet** | A supported wallet address for PR.SOCIAL withdrawals. |
 
 ---
 
-## Quickstart dengan Docker
+## Quick Start
+
+### Docker CLI
 
 ```bash
 docker pull ghcr.io/fzrilsh/pr-automation:latest
 
 mkdir -p data logs profiles
 docker run -d \
-  --name prbot \
+  --name pr-automation \
   --restart unless-stopped \
   --shm-size=1g \
   -p 8080:8080 \
@@ -123,28 +106,70 @@ docker run -d \
   ghcr.io/fzrilsh/pr-automation:latest
 ```
 
-Setelah container aktif, buka **`http://localhost:8080/login`** untuk membuat password dashboard dan menyelesaikan **Setup Wizard 4 langkah** (`/onboarding`).
+On Windows PowerShell, replace `"$PWD/..."` with `"${PWD}/..."` and use backticks (`` ` ``) for line continuations.
+
+### Docker Compose
+
+Save the following as `compose.yaml` and run `docker compose up -d`:
+
+```yaml
+services:
+  pr-automation:
+    image: ghcr.io/fzrilsh/pr-automation:latest
+    container_name: pr-automation
+    restart: unless-stopped
+    shm_size: "1gb"
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      LOCAL_MAX_CONCURRENT: "2"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./profiles:/app/profiles
+```
+
+After the container starts, open `http://localhost:8080/login`, set a dashboard password, and complete the 4-step Setup Wizard at `/onboarding`.
 
 > [!IMPORTANT]
-> - Selalu mount **folder** `/app/data`, `/app/logs`, dan `/app/profiles` (jangan mount file tunggal) agar database SQLite WAL (`data/pr-automation.db`), log (`data/logs.jsonl`), dan profil browser tetap aman saat update image.
-> - Siapkan `--shm-size=1g` (atau minimal `512m`) saat memakai Browser Lokal. Perkirakan kebutuhan sekitar **350 MB RAM per slot** `LOCAL_MAX_CONCURRENT`. Untuk VPS dengan RAM terbatas (1-2 GB), gunakan `LOCAL_MAX_CONCURRENT=1`.
+> - Always bind-mount **directories** (`/app/data`, `/app/logs`, `/app/profiles`). Never mount a single `.db` file directly, or SQLite WAL files and backups can break.
+> - Allocate at least `512m` to `1g` of shared memory (`--shm-size`) when running Local Chromium.
+> - Budget roughly **350 MB RAM per `LOCAL_MAX_CONCURRENT` slot**. Use `1` on 1-2 GB hosts and `2` or higher on hosts with 4 GB+ RAM.
 
 ---
 
-## Konfigurasi Port, RAM, dan Healthcheck
+## Deployment Targets
 
-| Parameter | Nilai / Keterangan |
+| Environment | Recommended Setup |
 | :--- | :--- |
-| **Default Port** | `8080` (ubah lewat `PORT` atau `WEB_PORT`) |
-| **Endpoint Healthcheck** | `GET /healthz` |
-| **Estimasi RAM Browser Lokal** | ~350 MB per slot Chromium (`LOCAL_MAX_CONCURRENT`, default `2`, rentang `1-10`) |
-| **Tag Image Resmi** | `ghcr.io/fzrilsh/pr-automation:latest` dan `ghcr.io/fzrilsh/pr-automation:v2.0.0` |
+| **VPS / Dedicated Linux Server** | Local Chromium Pool with SQLite WAL (`--shm-size=1g`; `LOCAL_MAX_CONCURRENT=1` for 1-2 GB RAM, `2-4` for 4 GB+ RAM). |
+| **Local Workstation (Linux, Windows, macOS)** | Docker or Podman with persistent bind mounts for `data/`, `logs/`, and `profiles/`. |
+| **Ephemeral Cloud PaaS (Render, Railway, Fly.io)** | `STORAGE_BACKEND=upstash` with Upstash Redis, Kernel.sh as the browser provider, and an external uptime monitor polling `GET /healthz`. |
+| **ARM64 / Edge / Mobile (`aarch64`, e.g. Termux + `udocker`)** | Native `linux/arm64` image; Kernel.sh is recommended when available memory is limited. |
 
 ---
 
-## Backup dan Migrasi SQLite
+## Configuration
 
-Anda dapat mengunduh snapshot database SQLite yang konsisten kapan saja (termasuk saat bot aktif) melalui endpoint backup:
+Operational settings (API keys, Proxy Pool, rate limits, sleep windows, and surfing) are managed in the web UI at `/settings` and persisted in SQLite or Upstash Redis. The table below covers bootstrap environment variables and container defaults.
+
+| Variable / Setting | Default | Purpose |
+| :--- | :--- | :--- |
+| `PORT` / `WEB_PORT` | `8080` | HTTP port exposed inside the container. |
+| `LOCAL_MAX_CONCURRENT` | `2` | Maximum concurrent Local Chromium instances (`1` to `10`, hot-reloadable). |
+| `STORAGE_BACKEND` | `sqlite` | Storage engine: `sqlite` or `upstash`. |
+| `UPSTASH_REDIS_REST_URL` | Empty | Required when `STORAGE_BACKEND=upstash`. |
+| `UPSTASH_REDIS_REST_TOKEN` | Empty | Required when `STORAGE_BACKEND=upstash`. |
+| `TZ` | System default | Container timezone (for example `UTC` or `Asia/Jakarta`). |
+| Healthcheck endpoint | `GET /healthz` | Returns HTTP `200` with JSON status and active version. |
+| Official image tags | `latest`, `v2.0.0` | Multi-arch manifests for `linux/amd64` and `linux/arm64`. |
+
+---
+
+## Backup and Migration
+
+Download a consistent SQLite snapshot at any time, including while workers are active. The endpoint runs `VACUUM INTO` and returns the database with `Cache-Control: no-store`.
 
 ```bash
 curl -fsS -H "Cookie: prbot_sid=<SESSION_COOKIE>" \
@@ -152,129 +177,88 @@ curl -fsS -H "Cookie: prbot_sid=<SESSION_COOKIE>" \
   http://localhost:8080/api/backup/db
 ```
 
-Untuk pindah VPS (atau migrasi dari setup lokal macOS ke server Linux Docker), salin file `pr-automation.db` hasil backup ke folder `data/` di server tujuan (`chmod 600`). Folder `profiles/` hanya portabel antar host dengan OS yang sama (Linux Docker ke Linux Docker); untuk migrasi lintas OS, login ulang akun IG melalui Live View di server tujuan.
+Portability notes:
+- `data/pr-automation.db` is portable across CPU architectures and operating systems. Place it in the target host's `data/` directory with `chmod 600`.
+- `profiles/` is portable between hosts that share the same OS and container runtime. When moving across different operating systems or browser builds, copy `data/` only and sign in to Instagram accounts again through Live View on the destination host.
 
 ---
 
-## Integrasi Monitoring Eksternal
+## Monitoring API
 
-Tersedia endpoint read-only **`GET /api/monitoring/summary`** yang dapat diakses memakai cookie `prbot_sid` atau token khusus `MONITOR_API_TOKEN` (buat, tampilkan, salin, atau rotasi langsung dari kartu **API Monitoring & Backup Database** di halaman Pengaturan) lewat header `X-Monitor-Token: <MONITOR_API_TOKEN>` atau `Authorization: Bearer <MONITOR_API_TOKEN>`.
+The read-only `GET /api/monitoring/summary` endpoint accepts either the `prbot_sid` session cookie or a dedicated `MONITOR_API_TOKEN` sent via `X-Monitor-Token` or `Authorization: Bearer`. You can generate, reveal, copy, or rotate `MONITOR_API_TOKEN` directly from the **API Monitoring & Backup Database** card on `/settings`.
 
 ```bash
 curl -fsS -H "X-Monitor-Token: <MONITOR_API_TOKEN>" \
   http://localhost:8080/api/monitoring/summary
 ```
 
-Kode alert yang dilaporkan di array `alerts[]`:
+Alert codes returned in `alerts[]`:
 
-| Kode Alert | Level | Keterangan |
+| Code | Severity | Condition |
 | :--- | :---: | :--- |
-| `master_cookie_expired` | warning | Cookie Akun Induk kedaluwarsa atau belum valid. |
-| `master_kd_multi_account` | warning | Cookie `kd` memuat lebih dari 1 ID akun PR.SOCIAL (dapat di-override sementara hingga daftar ID berubah). |
-| `key_rotate_failed` | warning | Rotasi otomatis API key terakhir gagal. |
-| `software_return_needed` | warning | Terdapat penahanan/pengembalian saldo pada dompet PR.SOCIAL. |
-| `ig_logged_out` | critical | Salah satu akun Instagram keluar dari sesi browser. |
-| `ig_challenge` | critical | Salah satu akun Instagram terkena checkpoint/challenge. |
-| `ig_check_failed` | warning | Pemeriksaan status akun Instagram gagal. |
-| `proxy_unhealthy` | warning | Salah satu proxy dalam Proxy Pool tidak sehat. |
-| `bot_stopped_unexpectedly` | warning | Fleet berhenti di luar jadwal tidur (tidak dipicu saat `fleet.status = "sleeping"`). |
+| `master_cookie_expired` | `warning` | Master Account cookies are missing or no longer valid outside `api_only` mode. |
+| `master_kd_multi_account` | `warning` | The `kd` cookie lists more than one PR.SOCIAL account ID (can be temporarily overridden until the ID set changes). |
+| `key_rotate_failed` | `warning` | The latest automatic API key rotation returned an error. |
+| `software_return_needed` | `warning` | One or more accounts require action in the PR.SOCIAL Developer Area. |
+| `ig_logged_out` | `critical` | An Instagram worker stopped with a `logged_out` browser session. |
+| `ig_challenge` | `critical` | An Instagram worker stopped at a verification or checkpoint prompt. |
+| `ig_check_failed` | `warning` | An Instagram account failed PR.SOCIAL quality checks. |
+| `proxy_unhealthy` | `warning` | An active proxy in the Proxy Pool failed its latest health check. |
+| `bot_stopped_unexpectedly` | `warning` | The fleet stopped outside manual stop and scheduled sleep windows (not emitted while `fleet.status` is `"sleeping"`). |
 
-Endpoint kompatibel v1 tetap aktif: `POST /api/login`, `GET /api/status`, `GET /api/insights`, `GET /api/version`, `GET /api/logs`, `POST /api/bot/{start|stop|restart}`, dan `POST /api/surf/{start|stop|restart}`.
-
----
-
-## Panduan Setup dengan Bantuan AI
-
-1. **Unduh buku manual:** [`docs/User_Manual_PR_Automation.pdf`](./docs/User_Manual_PR_Automation.pdf).
-2. **Lampirkan file PDF tersebut** ke asisten AI pilihan Anda lalu salin template prompt sesuai perangkat.
-3. **Jaga kerahasiaan kredensial:** jangan pernah menuliskan password, cookie, API key `prsa_...`, API key Kernel.sh, atau token Upstash asli ke dalam chat AI.
-
-### 1. Pasang di Hosting Cloud Gratis
-
-<details>
-<summary>Lihat template prompt Hosting Cloud (24 Jam)</summary>
-
-```text
-Tolong pandu saya pasang project pr-automation v2 ini di hosting cloud gratis sampai bot jalan 24 jam, berdasarkan file User_Manual_PR_Automation.pdf yang saya lampirkan.
-1. Cara siapkan akun pr.social (dan shared API Key Kernel.sh jika hosting terbatas RAM).
-2. Cara buat database Upstash Redis gratis dan ambil REST URL + Token-nya.
-3. Cara deploy image ghcr.io/fzrilsh/pr-automation:latest dan isi Environment Variables Upstash (STORAGE_BACKEND=upstash).
-4. Cara pasang layanan ping/uptime eksternal ke /healthz agar container tidak tertidur.
-5. Cara menyelesaikan Setup Wizard 4 langkah di /login dan /onboarding (Cookie-First Akun Induk atau mode API Key Saja).
-Tunggu konfirmasi saya di setiap langkah.
-```
-
-</details>
-
-### 2. Pasang di VPS Pribadi
-
-<details>
-<summary>Lihat template prompt VPS (Ubuntu / Debian)</summary>
-
-```text
-Tolong pandu saya pasang dan jalankan pr-automation v2 di VPS Ubuntu/Debian berdasarkan User_Manual_PR_Automation.pdf yang saya lampirkan.
-1. Cara install Docker dan buat folder /opt/prbot/data, /opt/prbot/logs, dan /opt/prbot/profiles.
-2. Cara pull dan jalankan ghcr.io/fzrilsh/pr-automation:latest dengan --shm-size=1g dan volume folder yang benar.
-3. Cara buka dashboard dari browser (termasuk jika port 8080 diblokir firewall).
-4. Panduan menyelesaikan Wizard 4 langkah dan mengatur LOCAL_MAX_CONCURRENT sesuai RAM VPS.
-```
-
-</details>
-
-### 3. Pasang di Komputer atau Laptop Lokal
-
-<details>
-<summary>Lihat template prompt Laptop / PC (Windows / macOS / Linux)</summary>
-
-```text
-Tolong pandu saya jalankan pr-automation v2 di komputer lokal saya (sebutkan OS Anda) sesuai User_Manual_PR_Automation.pdf yang saya lampirkan.
-1. Cara install dan menyalakan Docker Desktop.
-2. Perintah membuat folder data, logs, dan profiles lalu menjalankan ghcr.io/fzrilsh/pr-automation:latest dengan --shm-size=1g.
-3. Cara membuka http://localhost:8080/login dan menyelesaikan Wizard 4 langkah.
-4. Cara mengatasi port 8080 yang bentrok.
-```
-
-</details>
-
-### 4. Pasang di HP Android Lokal
-
-<details>
-<summary>Lihat template prompt HP Android (Termux + udocker)</summary>
-
-```text
-Tolong pandu saya jalankan pr-automation v2 di HP Android saya (sebutkan tipe HP dan versi Android) memakai Termux + udocker sesuai User_Manual_PR_Automation.pdf yang saya lampirkan.
-1. Pastikan Termux dari F-Droid dan cek apakah HP 64-bit (uname -m).
-2. Perintah pasang udocker, pull ghcr.io/fzrilsh/pr-automation:latest, buat container, dan jalankan.
-3. Cara membuka http://127.0.0.1:8080/login dan ganti port jika bentrok.
-4. Solusi error PRoot (--execmode=P2 atau F3) dan pengaturan baterai agar Termux tidak berhenti.
-```
-
-</details>
+Legacy v1 endpoints remain available for existing integrations: `POST /api/login`, `GET /api/status`, `GET /api/insights`, `GET /api/version`, `GET /api/logs`, `POST /api/bot/{start|stop|restart}`, and `POST /api/surf/{start|stop|restart}`.
 
 ---
 
-## Privasi dan Keamanan Data
+## Documentation and Updates
 
-- **Self-Hosted:** database SQLite (`data/pr-automation.db`, permission `0600`), stream log (`data/logs.jsonl`), dan profil browser (`profiles/`) disimpan sepenuhnya di host Anda (atau di Upstash milik Anda bila diaktifkan).
-- **Kunci Ketat Akun Induk:** default **Cookie-First** (`PR_MASTER_AUTO_LOGIN="0"`) tanpa login email+password otomatis dari server, dan seluruh nilai sensitif disamarkan di halaman Pengaturan.
-- **Koneksi Keluar Terbatas:** aplikasi tidak mengirim password, cookie, atau API key ke server pengembang. Koneksi keluar hanya menuju `pr.social`, `api.pr.social`, serta opsional `api.onkernel.com` (Kernel.sh) dan Upstash Redis bila Anda mengaktifkannya.
+### User Manual
+
+- [`docs/User_Manual_PR_Automation.pdf`](./docs/User_Manual_PR_Automation.pdf): step-by-step setup guide, settings reference, and troubleshooting (currently written in Indonesian).
+
+### Upgrading the Container
+
+Pull the latest image and recreate the container using the same volume mounts so your database, logs, and browser profiles stay intact:
+
+```bash
+docker pull ghcr.io/fzrilsh/pr-automation:latest
+docker stop pr-automation && docker rm pr-automation
+docker run -d \
+  --name pr-automation \
+  --restart unless-stopped \
+  --shm-size=1g \
+  -p 8080:8080 \
+  -e LOCAL_MAX_CONCURRENT=2 \
+  -v "$PWD/data:/app/data" \
+  -v "$PWD/logs:/app/logs" \
+  -v "$PWD/profiles:/app/profiles" \
+  ghcr.io/fzrilsh/pr-automation:latest
+```
 
 ---
 
-## Syarat dan Ketentuan
+## Security and Privacy
 
-Penggunaan aplikasi ini sepenuhnya atas keputusan dan tanggung jawab Anda sendiri.
-
-- **Risiko Akun Ditanggung Sendiri:** segala risiko pembatasan aktivitas (*action block*), pembatasan fitur, atau penangguhan akun Instagram maupun `pr.social` sepenuhnya menjadi tanggung jawab pengguna.
-- **Tanpa Jaminan:** aplikasi disediakan sebagaimana adanya (*as is*) tanpa jaminan bebas gangguan dari pihak ketiga.
-- **Pembebasan Tanggung Jawab:** pengembang tidak bertanggung jawab atas kerugian materiil maupun non-materiil yang timbul dari penggunaan aplikasi ini.
+- **Self-hosted storage:** SQLite (`data/pr-automation.db`, `0600` permissions), logs (`data/logs.jsonl`), and browser profiles (`profiles/`) remain on your host, or in your own Upstash Redis instance when enabled.
+- **Cookie-First defaults:** Automated email/password login for the Master Account is disabled by default (`PR_MASTER_AUTO_LOGIN="0"`). Sensitive values are masked in `/settings`.
+- **Restricted outbound traffic:** The application does not phone home or transmit credentials to the maintainer. Outbound requests go only to `pr.social`, `api.pr.social`, and optionally `api.onkernel.com` or your Upstash Redis URL if you enable them.
 
 ---
 
-## Lisensi
+## Disclaimer
+
+You run this software at your own risk.
+
+- Account restrictions, action blocks, temporary locks, frozen balances, or suspensions on Instagram or PR.SOCIAL are solely the operator's responsibility.
+- The software is provided "as is", without warranty of availability or compatibility with third-party platforms.
+- The author is not liable for any direct or indirect loss arising from the use of this software.
+
+---
+
+## License
 
 <div align="center">
 
-Dirilis di bawah lisensi [MIT](./LICENSE) &middot; Author: **Fazril**
+Released under the [MIT License](./LICENSE) &middot; Author: **Fazril**
 
 </div>
