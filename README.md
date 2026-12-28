@@ -71,7 +71,7 @@
 | **Scheduled API Key Rotation** | Automatically rotates `prsa_...` keys every 1 to 30 days (default `3`) with atomic in-memory hot-swap so active workers continue without restarting. Handles `key_exists` explicitly with Rotate or Manual Key options. |
 | **Wallet Management** | Add or update PR.SOCIAL withdrawal addresses from `/wallet` (`POST /api/wallet/addresses`), with status visibility for `SOFTWARE_HOLD` and `SOFTWARE_RETURN_NEEDED`. |
 | **Dual Storage Backend** | Defaults to embedded pure-Go SQLite (`data/pr-automation.db`, WAL mode, `0600` permissions), or Upstash Redis (`MGET` batching and 15s cache) for ephemeral cloud environments. Non-destructive `legacy_import_v1` migration preserves legacy v1 JSON files. |
-| **Browser Pool & Fleet Engine** | In-process `FleetRunner` goroutine pool, Local Chromium Pool (`LOCAL_MAX_CONCURRENT`, Burst Turn Batching at 3 tasks / 90s), optional shared `KERNEL_API_KEY` or External CDP, deterministic sticky profiles with the host browser's native User-Agent, 6-hour Shared Dead-Target Cache across accounts, sticky least-loaded Proxy Pool, noVNC Live View for interactive Instagram login, headless heavy-media blocking, profile cache auto-pruning, staggered start (`2-5s`), global API rate limiting, and randomized daily sleep windows (`4-6` hours). |
+| **Browser Pool & Fleet Engine** | In-process `FleetRunner` goroutine pool, Local Chromium Pool (`LOCAL_MAX_CONCURRENT`, Burst Turn Batching at 3 tasks / 90s), optional shared `KERNEL_API_KEY` or External CDP, deterministic sticky profiles with the host browser's native User-Agent, 24-hour SQLite-persisted Dead-Target Cache across accounts and restarts, sticky least-loaded Proxy Pool, noVNC Live View with collapsible sidebar and manual file upload/attach for verification flows, headless heavy-media blocking, profile cache auto-pruning, staggered start (`2-5s`), dual-bucket sliding-window Worker API rate limiter (`55` req/min per `general`/`finish` group + 5-minute Dashboard summary cache), and randomized daily sleep windows (`4-6` hours). |
 | **Account Safety** | Auto-Unfollow is removed entirely to comply with Official API rules (*"Keep the like and the follow"*) and prevent frozen balances or revoked keys. |
 
 ---
@@ -160,6 +160,7 @@ Operational settings (API keys, Proxy Pool, rate limits, sleep windows, and surf
 | :--- | :--- | :--- |
 | `PORT` / `WEB_PORT` | `8080` | HTTP port exposed inside the container. |
 | `LOCAL_MAX_CONCURRENT` | `2` | Maximum concurrent Local Chromium instances (`1` to `10`, hot-reloadable). |
+| `PR_API_RATE_LIMIT_PER_MIN` | `55` | Per-minute Worker API rate cap for each independent quota group (`general` and `finish`), keeping a safety margin below PR.SOCIAL's `60` req/min default. |
 | `STORAGE_BACKEND` | `sqlite` | Storage engine: `sqlite` or `upstash`. |
 | `UPSTASH_REDIS_REST_URL` | Empty | Required when `STORAGE_BACKEND=upstash`. |
 | `UPSTASH_REDIS_REST_TOKEN` | Empty | Required when `STORAGE_BACKEND=upstash`. |
