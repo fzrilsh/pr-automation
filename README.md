@@ -9,7 +9,7 @@
 </p>
 
 <p>
-  <a href="./version.json"><img src="https://img.shields.io/badge/version-v2.1.0-FF6B3D?style=flat-square&labelColor=15161B" alt="Version v2.1.0" /></a>
+  <a href="./version.json"><img src="https://img.shields.io/badge/version-v2.1.1-FF6B3D?style=flat-square&labelColor=15161B" alt="Version v2.1.1" /></a>
   <a href="https://github.com/fzrilsh/pr-automation/pkgs/container/pr-automation"><img src="https://img.shields.io/badge/ghcr.io-amd64%20%7C%20arm64-4F6BF6?style=flat-square&labelColor=15161B" alt="GHCR multi-arch linux/amd64 and linux/arm64" /></a>
   <a href="#architecture"><img src="https://img.shields.io/badge/worker%20api-PR.SOCIAL%20v1-FF6B3D?style=flat-square&labelColor=15161B" alt="PR.SOCIAL Worker API v1" /></a>
   <a href="#backup-and-migration"><img src="https://img.shields.io/badge/storage-SQLite%20WAL%20%7C%20Upstash-22C55E?style=flat-square&labelColor=15161B" alt="Storage SQLite WAL or Upstash Redis" /></a>
@@ -39,7 +39,7 @@
 <br />
 
 > [!NOTE]
-> **Official Distribution:** This application is distributed exclusively as a multi-arch container image on GitHub Container Registry (`ghcr.io/fzrilsh/pr-automation:latest` and `:v2.1.0`), paired with the PDF user manual in this repository.
+> **Official Distribution:** This application is distributed exclusively as a multi-arch container image on GitHub Container Registry (`ghcr.io/fzrilsh/pr-automation:latest` and `:v2.1.1`), paired with the PDF user manual in this repository.
 
 ---
 
@@ -166,7 +166,7 @@ Operational settings (API keys, Proxy Pool, rate limits, sleep windows, and surf
 | `UPSTASH_REDIS_REST_TOKEN` | Empty | Required when `STORAGE_BACKEND=upstash`. |
 | `TZ` | System default | Container timezone (for example `UTC` or `Asia/Jakarta`). |
 | Healthcheck endpoint | `GET /healthz` | Returns HTTP `200` with JSON status and active version. |
-| Official image tags | `latest`, `v2.1.0` | Multi-arch manifests for `linux/amd64` and `linux/arm64`. |
+| Official image tags | `latest`, `v2.1.1` | Multi-arch manifests for `linux/amd64` and `linux/arm64`. |
 
 ---
 
@@ -188,7 +188,7 @@ Portability notes:
 
 ## Monitoring API
 
-The read-only `GET /api/monitoring/summary` endpoint accepts either the `prbot_sid` session cookie or a dedicated `MONITOR_API_TOKEN` sent via `X-Monitor-Token` or `Authorization: Bearer`. You can generate, reveal, copy, or rotate `MONITOR_API_TOKEN` directly from the **API Monitoring & Backup Database** card on `/settings`.
+The read-only `GET /api/monitoring/summary` endpoint accepts either the `prbot_sid` session cookie or a dedicated `MONITOR_API_TOKEN` sent via `X-Monitor-Token` or `Authorization: Bearer`. You can generate, reveal, copy, or rotate `MONITOR_API_TOKEN` directly from the **API Monitoring & Database Backup** card on `/settings`.
 
 ```bash
 curl -fsS -H "X-Monitor-Token: <MONITOR_API_TOKEN>" \
@@ -223,7 +223,7 @@ Legacy v1 endpoints remain available for existing integrations: `POST /api/login
 
 ### User Manual
 
-- [`docs/User_Manual_PR_Automation.pdf`](./docs/User_Manual_PR_Automation.pdf): step-by-step setup guide, settings reference, and troubleshooting (currently written in Indonesian).
+- [`docs/User_Manual_PR_Automation.pdf`](./docs/User_Manual_PR_Automation.pdf): step-by-step setup guide, settings reference, and troubleshooting (English).
 
 ### Upgrading the Container
 

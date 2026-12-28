@@ -1,14 +1,14 @@
 {
-  "version": "2.1.0",
-  "releasedAt": "2026-12-27",
+  "version": "2.1.1",
+  "releasedAt": "2026-12-28",
   "image": "ghcr.io/fzrilsh/pr-automation:latest",
   "notes": [
-    "Hybrid 1-Slot IG Web Cabinet (CabinetRunner) berdampingan dengan Fleet Developer pada antrean FIFO Chromium Pool, dengan Kunci Masa Tunggu 24 Jam (waiting_24h) dan anti-bentrok username terhadap ig_accounts",
-    "Auto-Unlink Gratis (free-unlink) zero-tolerance khusus slot Cabinet saat action_block (1x), challenge, atau redirect suspended (profil cabinet-ig tetap disimpan; logged_out biasa hanya menghentikan worker tanpa unlink)",
-    "Auto-Withdraw USDT BEP20 opt-in tiap 10 menit dengan 8 guard wallet wajib serta koordinasi paused_wd khusus Cabinet saat WD otomatis maupun manual (Fleet Developer dan Surfing 24 Jam tetap berjalan)",
-    "Penyegaran Dashboard (Primary/Secondary, Review Web, blok Akun IG Cabinet, kartu Auto-Withdraw USDT BEP20, InfoTip interaktif) dan penyelarasan terminologi UI Developer",
-    "Payload cabinet dan autoWithdraw baru beserta kode alert cabinet_auto_unlinked, cabinet_unlink_blocked, auto_withdraw_failed, auto_withdraw_rejected, dan software_return_needed pada GET /api/monitoring/summary",
-    "Override peringatan kd.ids > 1 (PR_KD_OVERRIDE_IDS), manajemen MONITOR_API_TOKEN terpadu di /settings, Shared Dead-Target Cache 6 jam, dan perbaikan stabilitas login serta sinkronisasi akun"
+    "Full English localization across the Web UI, Live View, backend API errors, settings descriptions, operational logs, PDF User Manual, CHANGELOG, Open Graph image, and refreshed showcase thumbnail",
+    "Dual-bucket sliding-window Worker API rate limiter (ADR-0008, 55 req/min per general/finish group), 5-minute summary cache with stale-while-busy protection, and SQLite-persisted 24-hour Dead-Target Cache",
+    "Expanded GET /api/monitoring/summary with 24/7 Surfing status, Developer Fleet Follow/Like aggregates, workerApiRateLimit metrics, and cabinet/autoWithdraw alerts",
+    "Live View v2 Dark/Light UI redesign with collapsible sidebar and manual file upload/attach via CDP DOM.setFileInputFiles",
+    "Hybrid 1-Slot Web Cabinet IG (CabinetRunner) alongside Developer Fleet on the shared FIFO Chromium Pool, with 24-Hour Maturity Gate (waiting_24h) and zero-tolerance Free Auto-Unlink",
+    "Opt-in Auto-Withdraw USDT BEP20 every 10 minutes with 8 mandatory wallet guards, Cabinet paused_wd coordination, kd.ids > 1 override, and unified MONITOR_API_TOKEN management in /settings"
   ],
   "announcement": {
     "id": "info-welcome-2026-11-28",
