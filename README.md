@@ -211,6 +211,8 @@ Alert codes returned in `alerts[]`:
 | `ig_challenge` | `critical` | An Instagram worker stopped at a verification or checkpoint prompt. |
 | `ig_check_failed` | `warning` | An Instagram account failed PR.SOCIAL quality checks. |
 | `proxy_unhealthy` | `warning` | An active proxy in the Proxy Pool failed its latest health check. |
+| `surfing_captcha_waiting` | `warning` | 24/7 Surfing is waiting for robot / CAPTCHA verification. |
+| `surfing_error` | `warning` | 24/7 Surfing encountered an error outside a CAPTCHA wait. |
 | `bot_stopped_unexpectedly` | `warning` | The fleet stopped outside manual stop and scheduled sleep windows (not emitted while `fleet.status` is `"sleeping"`). |
 
 Legacy v1 endpoints remain available for existing integrations: `POST /api/login`, `GET /api/status`, `GET /api/insights`, `GET /api/version`, `GET /api/logs`, `POST /api/bot/{start|stop|restart}`, and `POST /api/surf/{start|stop|restart}`.
